@@ -52,18 +52,19 @@ def test_library_calendar_changes(
     loan = Loan.get_record_by_pid(loan_pid)
     assert loan.end_date == initial_enddate
 
-    # TEST#2 :: Changes on library calendar
-    #   * Changes an 'open' day to a 'closed' day.
-    #   * Add an exception date on the "end date" day of the loan.
-    #   * A `calendar_changes_update_loans` task should be run ; wait to the
-    #     end of the task to check if the "end date" of the loan has been
-    #     updated.
-    library["opening_hours"][0] = {"day": "sunday", "is_open": False}
-    library["exception_dates"].append({"is_open": False, "title": "exception date", "start_date": loan.end_date[:10]})
+    # TEST#2 :: A calendar change that leaves the due day open keeps the due date.
+    #   Pin the due date to a known Wednesday, clear of the fixture's exception dates.
+    due_date = "2030-03-13T23:59:00+01:00"
+    loan["end_date"] = due_date
+    loan.update(loan, dbcommit=True, reindex=True)
+    library["exception_dates"].append({"is_open": False, "title": "unrelated closing", "start_date": "2030-04-10"})
     library = library.update(library, dbcommit=True, reindex=False)
+    assert Loan.get_record_by_pid(loan_pid).end_date == due_date
 
-    loan = Loan.get_record_by_pid(loan_pid)
-    assert loan.end_date != initial_enddate
+    # TEST#3 :: Closing the due day moves the due date to the next open day.
+    library["exception_dates"].append({"is_open": False, "title": "due day closing", "start_date": "2030-03-13"})
+    library = library.update(library, dbcommit=True, reindex=False)
+    assert Loan.get_record_by_pid(loan_pid).end_date == "2030-03-14T23:59:00+01:00"
 
     # RESET FIXTURES
     circ_params = {
