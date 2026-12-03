@@ -77,6 +77,48 @@ def test_item_loans_extend_duration(
             )
 
 
+def test_extend_duration_follows_checkout_library(
+    item_lib_martigny,
+    librarian_martigny,
+    patron_martigny,
+    loc_public_martigny,
+    loc_public_saxon,
+    circulation_policies,
+    lib_martigny,
+    lib_saxon,
+    lib_saxon_data,
+):
+    """Test that a renewal in another library follows the checkout library calendar."""
+    _, actions = item_lib_martigny.checkout(
+        patron_pid=patron_martigny.pid,
+        transaction_location_pid=loc_public_martigny.pid,
+        transaction_user_pid=librarian_martigny.pid,
+    )
+    loan = Loan.get_record_by_pid(actions["checkout"]["pid"])
+    policy = get_circ_policy(loan, checkout_location=True)
+    due_date_eve = datetime.now(lib_martigny.get_timezone()) + timedelta(days=policy["renewal_duration"] - 1)
+    expected_end_date = lib_martigny.next_open(due_date_eve)
+
+    # The renewal is done in lib_saxon, which is closed on the expected due day.
+    lib_saxon["exception_dates"].append(
+        {"is_open": False, "title": "closing", "start_date": expected_end_date.strftime("%Y-%m-%d")}
+    )
+    lib_saxon.update(lib_saxon, dbcommit=True, reindex=True)
+    loan["transaction_location_pid"] = loc_public_saxon.pid
+
+    duration = get_extension_params(loan, parameter_name="duration_default")
+    end_date = (datetime.now(UTC) + duration).astimezone(tz=lib_martigny.get_timezone())
+    assert end_date.strftime("%Y-%m-%d") == expected_end_date.strftime("%Y-%m-%d")
+
+    # RESET FIXTURES
+    item_lib_martigny.checkin(
+        patron_pid=patron_martigny.pid,
+        transaction_location_pid=loc_public_martigny.pid,
+        transaction_user_pid=librarian_martigny.pid,
+    )
+    lib_saxon.update(lib_saxon_data, dbcommit=True, reindex=True)
+
+
 def test_extend_on_item_on_loan_with_no_requests_external_library(
     app,
     item_lib_martigny,

@@ -74,3 +74,51 @@ def test_library_calendar_changes(
     res, _ = postdata(client, "api_item.checkin", circ_params)
     assert res.status_code == 200
     library.update(lib_martigny_data, dbcommit=True, reindex=True)
+
+
+def test_library_calendar_changes_checkout_library(
+    librarian_martigny,
+    librarian_saxon,
+    lib_martigny,
+    lib_martigny_data,
+    lib_saxon,
+    lib_saxon_data,
+    patron_martigny,
+    loc_public_martigny,
+    loc_public_saxon,
+    item_lib_martigny,
+    circulation_policies,
+):
+    """Test that calendar changes follow the checkout library of the loans."""
+    # An item of lib_martigny is checked out in lib_saxon, with its due date pinned
+    # to a known Wednesday, clear of the fixtures' exception dates.
+    _, actions = item_lib_martigny.checkout(
+        patron_pid=patron_martigny.pid,
+        transaction_location_pid=loc_public_saxon.pid,
+        transaction_user_pid=librarian_saxon.pid,
+    )
+    loan = Loan.get_record_by_pid(actions["checkout"]["pid"])
+    due_date = "2030-03-13T23:59:00+01:00"
+    loan["end_date"] = due_date
+    loan.update(loan, dbcommit=True, reindex=True)
+    LoansSearch.flush_and_refresh()
+    closing = {"is_open": False, "title": "due day closing", "start_date": "2030-03-13"}
+
+    # Closing the due day in the library owning the item keeps the due date.
+    lib_martigny["exception_dates"].append(closing)
+    lib_martigny.update(lib_martigny, dbcommit=True, reindex=False)
+    assert Loan.get_record_by_pid(loan.pid).end_date == due_date
+
+    # Closing the due day in the checkout library moves the due date to its next open day.
+    lib_saxon["exception_dates"].append(closing)
+    lib_saxon.update(lib_saxon, dbcommit=True, reindex=False)
+    assert Loan.get_record_by_pid(loan.pid).end_date == "2030-03-14T23:59:00+01:00"
+
+    # RESET FIXTURES
+    item_lib_martigny.checkin(
+        patron_pid=patron_martigny.pid,
+        transaction_location_pid=loc_public_martigny.pid,
+        transaction_user_pid=librarian_martigny.pid,
+    )
+    lib_martigny.update(lib_martigny_data, dbcommit=True, reindex=True)
+    lib_saxon.update(lib_saxon_data, dbcommit=True, reindex=True)
