@@ -95,9 +95,9 @@ def get_extension_params(loan=None, initial_loan=None, parameter_name=None):
 
     # Get settings/records used to compute the duration:
     #   * 'CIRCULATION_POLICIES' from app configuration.
-    #   * library (to check opening hours)
+    #   * checkout library (to check opening hours)
     config_settings = current_app.config["CIRCULATION_POLICIES"]["extension"]
-    library = Library.get_record_by_pid(loan.library_pid)
+    library = Library.get_record_by_pid(loan.checkout_library_pid)
 
     if config_settings["from_end_date"]:
         trans_date_tz = end_date
