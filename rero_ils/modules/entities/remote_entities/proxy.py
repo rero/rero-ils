@@ -14,6 +14,8 @@ from flask import abort, current_app, jsonify, request
 from rero_ils.modules.entities.models import EntityType
 from rero_ils.modules.utils import get_mef_url
 
+from .utils import MEF_REQUEST_TIMEOUT
+
 #: Characters with a meaning in the MEF `query_string` syntax.
 _QUERY_STRING_RESERVED = '\\+-=&|!(){}[]^"~*?:/'
 
@@ -153,6 +155,7 @@ class MEFProxyMixin:
             headers=request_headers,
             data=request.get_data(),
             allow_redirects=True,
+            timeout=MEF_REQUEST_TIMEOUT,
         )
 
         # If remote server response failed, raise this HTTP error through a
