@@ -11,6 +11,9 @@ from requests import codes as requests_codes
 from rero_ils.modules.entities.models import EntityType
 from rero_ils.modules.utils import get_mef_url, requests_retry_session
 
+#: Timeout in seconds of the MEF calls made by the editor's API proxies (entity display and search).
+MEF_REQUEST_TIMEOUT = 10
+
 
 def get_entity_localized_value(entity, key, language):
     """Get the first localized value for given key among MEF source list.
