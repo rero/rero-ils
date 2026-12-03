@@ -1060,14 +1060,14 @@ def get_loans_count_by_library_for_patron_pid(patron_pid, filter_states=None):
 
 
 def get_on_loan_loans_for_library(library_pid):
-    """Get 'ON_LOAN' loans for a specific library.
+    """Get 'ON_LOAN' loans checked out in a specific library.
 
     :param library_pid: the library pid.
     :returns a generator of `Loan` record.
     """
     query = (
         current_circulation.loan_search_cls()
-        .filter("term", library_pid=library_pid)
+        .filter("terms", checkout_location_pid=LocationsSearch().location_pids(library_pid))
         .filter("term", state=LoanState.ITEM_ON_LOAN)
         .source(False)
     )
