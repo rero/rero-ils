@@ -6,4 +6,4 @@
 This file is imported by ``rero_ils.__init__``.
 """
 
-__version__ = "1.30.1"
+__version__ = "1.31.0"

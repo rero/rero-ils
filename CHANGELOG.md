@@ -2,6 +2,103 @@
 
 <!-- version list -->
 
+## v1.31.0 (2026-12-03)
+
+### Bug Fixes
+
+- **acq_receipt_lines**: Allow cents in the amount
+  ([`877dc0a`](https://github.com/PascalRepond/rero-ils/commit/877dc0a8dfb63751d405f5d8083fd7b39af384f1))
+
+- **docker**: Full stack links to the os service
+  ([`4645364`](https://github.com/PascalRepond/rero-ils/commit/4645364db5fde5773128912081fdca31be5c111c))
+
+- **entities**: Read all entity pids before sync
+  ([`e00331a`](https://github.com/PascalRepond/rero-ils/commit/e00331a55d20c6e398105a7e71252978bdf0ded0))
+
+- **entities**: Record each sync error pid once
+  ([`c396778`](https://github.com/PascalRepond/rero-ils/commit/c3967780cc277368d133edf3a679f2e7d3d7df90))
+
+- **fees**: Make amount received follow filters
+  ([`dcac6aa`](https://github.com/PascalRepond/rero-ils/commit/dcac6aaaeee76e93e884c9d210e13cc59cabf283))
+
+- **imports**: Repair HelveticAll search
+  ([`098d9f1`](https://github.com/PascalRepond/rero-ils/commit/098d9f17739018f2c6b669e7b1e7b844f25c767e))
+
+- **items**: Fall back on call number in sort
+  ([`d7346ff`](https://github.com/PascalRepond/rero-ils/commit/d7346ff5ec438380ce7c27c8c53d99ec76a68077))
+
+- **loans**: Anonymize notification operation logs
+  ([`1715ee8`](https://github.com/PascalRepond/rero-ils/commit/1715ee8cd130b226c5542f2c607507777fbc6cb9))
+
+- **migrations**: Stop indexing the detailed scores
+  ([`f6b1c3e`](https://github.com/PascalRepond/rero-ils/commit/f6b1c3ee5dc0fe1e8235ebd883e03f744528b682))
+
+- **tests**: Keep a run off the development stack
+  ([`6222db0`](https://github.com/PascalRepond/rero-ils/commit/6222db03888887a60df6cb92e2f4ecfa47e4b4bd))
+
+- **theme**: Align the styles with Optimus UI
+  ([`f16c65e`](https://github.com/PascalRepond/rero-ils/commit/f16c65ecad8fcf19f6f8f0d64a2c4ef425e05584))
+
+### Build System
+
+- Bump rero-ils-ui to v22.0.0
+  ([`a9ff442`](https://github.com/PascalRepond/rero-ils/commit/a9ff442776d172c16349febc59666e313308195a))
+
+- Replace uWSGI by Granian
+  ([`b5e9ebe`](https://github.com/PascalRepond/rero-ils/commit/b5e9ebe988e208b7b1a14a637097b1b8277ed91f))
+
+- Update dependencies
+  ([`d07cb1a`](https://github.com/PascalRepond/rero-ils/commit/d07cb1a96e6a67ea8793e717736974da1eb6cfdb))
+
+- Update dependencies
+  ([`fb9fef8`](https://github.com/PascalRepond/rero-ils/commit/fb9fef88086c9a7ef1e161c2d813b5b8677bb4d0))
+
+- **docker**: Drop Dockerfile.base
+  ([`e1c42cc`](https://github.com/PascalRepond/rero-ils/commit/e1c42cc84cd8e150fa55a5f05ccd2b3139a9c805))
+
+- **docker**: Simplify the compose setup
+  ([`1b9d68c`](https://github.com/PascalRepond/rero-ils/commit/1b9d68c2130483ea9554ba02ed769869c2d2eec6))
+
+### Chores
+
+- Bump lxml-html-clean
+  ([`14dadcf`](https://github.com/PascalRepond/rero-ils/commit/14dadcfde28d727cb6215bc79c182d2e2e00172c))
+
+- Merge translations
+  ([`6efcac9`](https://github.com/PascalRepond/rero-ils/commit/6efcac926537382004af83f245e1c78257bab117))
+
+- Migrate to OpenSearch 2
+  ([`8eb6581`](https://github.com/PascalRepond/rero-ils/commit/8eb6581c66aded8b4bce1d65ddfe0517091a4030))
+
+- OpenSearch 3
+  ([`6f604cd`](https://github.com/PascalRepond/rero-ils/commit/6f604cd8c7aba3eed37b419c22fd4714e801e7c0))
+
+- **docker**: Remove the unused full compose file
+  ([`c2988ec`](https://github.com/PascalRepond/rero-ils/commit/c2988ec015bb9182bc17dbce447c85b1efeacec3))
+
+### Continuous Integration
+
+- Bump actions/create-github-app-token from 3.3.0 to 3.4.0
+  ([`353f198`](https://github.com/PascalRepond/rero-ils/commit/353f1986140b8b293b9211dd6ebaa37636ba6b08))
+
+- Bump astral-sh/setup-uv from 10.3.3 to 10.4.0
+  ([`7cc15f4`](https://github.com/PascalRepond/rero-ils/commit/7cc15f490990b85be4affceab752cfbef6c34026))
+
+- Prevent random order of translation extractor
+  ([`4b67887`](https://github.com/PascalRepond/rero-ils/commit/4b67887725abe505a7c6320655c7ede5b5a3fd51))
+
+- Split dev and deploy tests
+  ([`95250ee`](https://github.com/PascalRepond/rero-ils/commit/95250ee0f13b947fe709f0d30ffe7839150ce73c))
+
+- **translations**: Sync deps after merging staging
+  ([`0eb026d`](https://github.com/PascalRepond/rero-ils/commit/0eb026d6b55be5bf5a672f703ebadd9fcaa005c8))
+
+### Documentation
+
+- Clean up stale and verbose comments
+  ([`6f22857`](https://github.com/PascalRepond/rero-ils/commit/6f228576e1ce383bcb37ca2c2dcfbe71429dfb38))
+
+
 ## v1.30.1 (2026-10-30)
 
 ### Bug Fixes
