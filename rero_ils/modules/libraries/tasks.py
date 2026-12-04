@@ -63,7 +63,7 @@ def calendar_changes_update_loans(record_data):
     changed_loan_uuids = []
     for loan in get_on_loan_loans_for_library(library.pid):
         active_loan_counter += 1
-        if not library.is_open(loan.end_date):
+        if not library.is_open(loan.end_date, day_only=True, date_only=True):
             with contextlib.suppress(LibraryNeverOpen):
                 loan["end_date"] = (
                     library.next_open(loan.end_date)
