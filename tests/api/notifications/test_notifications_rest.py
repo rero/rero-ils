@@ -26,6 +26,7 @@ from rero_ils.modules.notifications.tasks import (
     process_notifications,
 )
 from rero_ils.modules.notifications.utils import get_notification
+from rero_ils.modules.patrons.dumpers import PatronNotificationDumper
 from rero_ils.modules.utils import get_ref_for_pid
 from tests.utils import (
     VerifyRecordPermissionPatch,
@@ -1002,6 +1003,14 @@ def test_multiple_request_booking_notifications(
     assert actions.get(LoanAction.CHECKIN)
     search_string = f"Lieu de retrait: {loc_public_sion.get('code')}"
     assert any(search_string in message.body for message in mailbox)
+    # The AT_DESK notification gives the pickup and the patron of request#2,
+    # the one now at desk, and not those of the other requests.
+    at_desk_recipients = [lib_sion.get_email(NotificationType.AT_DESK)]
+    at_desk_messages = [message for message in mailbox if message.recipients == at_desk_recipients]
+    assert len(at_desk_messages) == 1
+    patron = patron2_martigny.dumps(dumper=PatronNotificationDumper())
+    assert f"Lieu de retrait: {loc_public_sion['pickup_name']}" in at_desk_messages[0].body
+    assert f"Lecteur: {patron['first_name']} {patron['last_name']}" in at_desk_messages[0].body
 
     # CHECKOUT & CHECKIN FOR PATRON#2
     mailbox.clear()
