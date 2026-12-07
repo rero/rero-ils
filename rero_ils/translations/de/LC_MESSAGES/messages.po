@@ -16,8 +16,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: rero-ils 0.9.1\n"
-"Report-Msgid-Bugs-To: pascal.repond@rero.ch\n"
-"POT-Creation-Date: 2026-11-10 08:59+0000\n"
+"Report-Msgid-Bugs-To: software@rero.ch\n"
+"POT-Creation-Date: 2026-12-07 10:47+0000\n"
 "PO-Revision-Date: 2026-11-19 10:50+0000\n"
 "Last-Translator: Pascal Repond "
 "<pascalrepond@users.noreply.hosted.weblate.org>\n"
@@ -675,7 +675,7 @@ msgstr "teilweise erhalten"
 
 #: rero_ils/manual_translations.txt:77
 #: rero_ils/modules/ill_requests/jsonschemas/ill_requests/ill_request-v0.0.1.json:57
-#: rero_ils/modules/migrations/data/api.py:36
+#: rero_ils/modules/migrations/data/api.py:26
 msgid "pending"
 msgstr "ausstehend"
 
@@ -2411,7 +2411,7 @@ msgstr "Währung"
 #: rero_ils/jsonschemas/common/identifier-v0.0.1.json:38
 #: rero_ils/modules/acquisition/acq_order_lines/jsonschemas/acq_order_lines/acq_order_line-v0.0.1.json:109
 #: rero_ils/modules/acquisition/acq_orders/jsonschemas/acq_orders/acq_order-v0.0.1.json:72
-#: rero_ils/modules/acquisition/acq_receipt_lines/jsonschemas/acq_receipt_lines/acq_receipt_line-v0.0.1.json:158
+#: rero_ils/modules/acquisition/acq_receipt_lines/jsonschemas/acq_receipt_lines/acq_receipt_line-v0.0.1.json:157
 #: rero_ils/modules/acquisition/acq_receipts/jsonschemas/acq_receipts/acq_receipt-v0.0.1.json:121
 #: rero_ils/modules/circ_policies/jsonschemas/circ_policies/circ_policy-v0.0.1.json:151
 #: rero_ils/modules/collections/jsonschemas/collections/collection-v0.0.1.json:77
@@ -4700,7 +4700,7 @@ msgstr "URI des Budgets"
 #: rero_ils/modules/acquisition/acq_accounts/jsonschemas/acq_accounts/acq_account-v0.0.1.json:138
 #: rero_ils/modules/acquisition/acq_order_lines/jsonschemas/acq_order_lines/acq_order_line-v0.0.1.json:279
 #: rero_ils/modules/acquisition/acq_orders/jsonschemas/acq_orders/acq_order-v0.0.1.json:168
-#: rero_ils/modules/acquisition/acq_receipt_lines/jsonschemas/acq_receipt_lines/acq_receipt_line-v0.0.1.json:223
+#: rero_ils/modules/acquisition/acq_receipt_lines/jsonschemas/acq_receipt_lines/acq_receipt_line-v0.0.1.json:222
 #: rero_ils/modules/acquisition/acq_receipts/jsonschemas/acq_receipts/acq_receipt-v0.0.1.json:177
 #: rero_ils/modules/circ_policies/jsonschemas/circ_policies/circ_policy-v0.0.1.json:435
 #: rero_ils/modules/collections/jsonschemas/collections/collection-v0.0.1.json:235
@@ -4722,7 +4722,7 @@ msgstr "Bibliothek"
 #: rero_ils/modules/acquisition/acq_accounts/jsonschemas/acq_accounts/acq_account-v0.0.1.json:142
 #: rero_ils/modules/acquisition/acq_order_lines/jsonschemas/acq_order_lines/acq_order_line-v0.0.1.json:287
 #: rero_ils/modules/acquisition/acq_orders/jsonschemas/acq_orders/acq_order-v0.0.1.json:176
-#: rero_ils/modules/acquisition/acq_receipt_lines/jsonschemas/acq_receipt_lines/acq_receipt_line-v0.0.1.json:231
+#: rero_ils/modules/acquisition/acq_receipt_lines/jsonschemas/acq_receipt_lines/acq_receipt_line-v0.0.1.json:230
 #: rero_ils/modules/acquisition/acq_receipts/jsonschemas/acq_receipts/acq_receipt-v0.0.1.json:185
 #: rero_ils/modules/files/jsonschemas/files/record-v1.0.0.json:46
 #: rero_ils/modules/holdings/jsonschemas/holdings/holding-v0.0.1.json:115
@@ -4740,7 +4740,7 @@ msgstr "URI der Bibliothek"
 #: rero_ils/modules/acquisition/acq_accounts/jsonschemas/acq_accounts/acq_account-v0.0.1.json:149
 #: rero_ils/modules/acquisition/acq_order_lines/jsonschemas/acq_order_lines/acq_order_line-v0.0.1.json:264
 #: rero_ils/modules/acquisition/acq_orders/jsonschemas/acq_orders/acq_order-v0.0.1.json:183
-#: rero_ils/modules/acquisition/acq_receipt_lines/jsonschemas/acq_receipt_lines/acq_receipt_line-v0.0.1.json:238
+#: rero_ils/modules/acquisition/acq_receipt_lines/jsonschemas/acq_receipt_lines/acq_receipt_line-v0.0.1.json:237
 #: rero_ils/modules/acquisition/acq_receipts/jsonschemas/acq_receipts/acq_receipt-v0.0.1.json:192
 #: rero_ils/modules/acquisition/budgets/jsonschemas/budgets/budget-v0.0.1.json:97
 #: rero_ils/modules/collections/jsonschemas/collections/collection-v0.0.1.json:303
@@ -4764,7 +4764,7 @@ msgstr "Organisation"
 #: rero_ils/modules/acquisition/acq_accounts/jsonschemas/acq_accounts/acq_account-v0.0.1.json:157
 #: rero_ils/modules/acquisition/acq_order_lines/jsonschemas/acq_order_lines/acq_order_line-v0.0.1.json:272
 #: rero_ils/modules/acquisition/acq_orders/jsonschemas/acq_orders/acq_order-v0.0.1.json:191
-#: rero_ils/modules/acquisition/acq_receipt_lines/jsonschemas/acq_receipt_lines/acq_receipt_line-v0.0.1.json:246
+#: rero_ils/modules/acquisition/acq_receipt_lines/jsonschemas/acq_receipt_lines/acq_receipt_line-v0.0.1.json:245
 #: rero_ils/modules/acquisition/acq_receipts/jsonschemas/acq_receipts/acq_receipt-v0.0.1.json:200
 #: rero_ils/modules/acquisition/budgets/jsonschemas/budgets/budget-v0.0.1.json:105
 #: rero_ils/modules/circ_policies/jsonschemas/circ_policies/circ_policy-v0.0.1.json:74
@@ -4800,7 +4800,7 @@ msgstr ""
 "Eine aktive Bestellzeile für ein gelöschtes Dokument kann nicht gespeichert "
 "werden."
 
-#: rero_ils/modules/acquisition/acq_order_lines/api.py:111
+#: rero_ils/modules/acquisition/acq_order_lines/api.py:110
 msgid "Cannot save an order line for an order with a wrong status."
 msgstr ""
 "Es ist nicht möglich, eine Bestellzeile für eine Bestellung mit falschem "
@@ -4854,7 +4854,7 @@ msgstr "Gesamtbetrag"
 
 #: rero_ils/modules/acquisition/acq_order_lines/jsonschemas/acq_order_lines/acq_order_line-v0.0.1.json:90
 #: rero_ils/modules/acquisition/acq_orders/jsonschemas/acq_orders/acq_order-v0.0.1.json:53
-#: rero_ils/modules/acquisition/acq_receipt_lines/jsonschemas/acq_receipt_lines/acq_receipt_line-v0.0.1.json:139
+#: rero_ils/modules/acquisition/acq_receipt_lines/jsonschemas/acq_receipt_lines/acq_receipt_line-v0.0.1.json:138
 #: rero_ils/modules/acquisition/acq_receipts/jsonschemas/acq_receipts/acq_receipt-v0.0.1.json:102
 #: rero_ils/modules/documents/jsonschemas/documents/document_admin_metadata-v0.0.1.json:19
 #: rero_ils/modules/documents/jsonschemas/documents/document_note-v0.0.1.json:3
@@ -4868,7 +4868,7 @@ msgstr "Anmerkungen"
 
 #: rero_ils/modules/acquisition/acq_order_lines/jsonschemas/acq_order_lines/acq_order_line-v0.0.1.json:97
 #: rero_ils/modules/acquisition/acq_orders/jsonschemas/acq_orders/acq_order-v0.0.1.json:60
-#: rero_ils/modules/acquisition/acq_receipt_lines/jsonschemas/acq_receipt_lines/acq_receipt_line-v0.0.1.json:146
+#: rero_ils/modules/acquisition/acq_receipt_lines/jsonschemas/acq_receipt_lines/acq_receipt_line-v0.0.1.json:145
 #: rero_ils/modules/acquisition/acq_receipts/jsonschemas/acq_receipts/acq_receipt-v0.0.1.json:109
 #: rero_ils/modules/documents/jsonschemas/documents/document_admin_metadata-v0.0.1.json:23
 #: rero_ils/modules/documents/jsonschemas/documents/document_identified_by-v0.0.1.json:169
@@ -4894,7 +4894,7 @@ msgstr "Anmerkung für den Lieferanten"
 
 #: rero_ils/modules/acquisition/acq_order_lines/jsonschemas/acq_order_lines/acq_order_line-v0.0.1.json:127
 #: rero_ils/modules/acquisition/acq_orders/jsonschemas/acq_orders/acq_order-v0.0.1.json:90
-#: rero_ils/modules/acquisition/acq_receipt_lines/jsonschemas/acq_receipt_lines/acq_receipt_line-v0.0.1.json:171
+#: rero_ils/modules/acquisition/acq_receipt_lines/jsonschemas/acq_receipt_lines/acq_receipt_line-v0.0.1.json:170
 #: rero_ils/modules/acquisition/acq_receipts/jsonschemas/acq_receipts/acq_receipt-v0.0.1.json:133
 #: rero_ils/modules/holdings/jsonschemas/holdings/holding-v0.0.1.json:725
 #: rero_ils/modules/ill_requests/jsonschemas/ill_requests/ill_request-v0.0.1.json:406
@@ -4906,7 +4906,7 @@ msgstr "Mitarbeiteranmerkung"
 
 #: rero_ils/modules/acquisition/acq_order_lines/jsonschemas/acq_order_lines/acq_order_line-v0.0.1.json:137
 #: rero_ils/modules/acquisition/acq_orders/jsonschemas/acq_orders/acq_order-v0.0.1.json:100
-#: rero_ils/modules/acquisition/acq_receipt_lines/jsonschemas/acq_receipt_lines/acq_receipt_line-v0.0.1.json:185
+#: rero_ils/modules/acquisition/acq_receipt_lines/jsonschemas/acq_receipt_lines/acq_receipt_line-v0.0.1.json:184
 #: rero_ils/modules/acquisition/acq_receipts/jsonschemas/acq_receipts/acq_receipt-v0.0.1.json:143
 #: rero_ils/modules/documents/jsonschemas/documents/document_table_of_contents-v0.0.1.json:8
 #: rero_ils/modules/holdings/jsonschemas/holdings/holding-v0.0.1.json:763
@@ -4919,7 +4919,7 @@ msgstr "Inhalt"
 
 #: rero_ils/modules/acquisition/acq_order_lines/jsonschemas/acq_order_lines/acq_order_line-v0.0.1.json:172
 #: rero_ils/modules/acquisition/acq_orders/jsonschemas/acq_orders/acq_order-v0.0.1.json:134
-#: rero_ils/modules/acquisition/acq_receipt_lines/jsonschemas/acq_receipt_lines/acq_receipt_line-v0.0.1.json:211
+#: rero_ils/modules/acquisition/acq_receipt_lines/jsonschemas/acq_receipt_lines/acq_receipt_line-v0.0.1.json:210
 #: rero_ils/modules/acquisition/acq_receipts/jsonschemas/acq_receipts/acq_receipt-v0.0.1.json:169
 #: rero_ils/modules/holdings/jsonschemas/holdings/holding-v0.0.1.json:789
 #: rero_ils/modules/ill_requests/jsonschemas/ill_requests/ill_request-v0.0.1.json:450
@@ -5044,20 +5044,20 @@ msgstr "Eingang"
 msgid "Order line"
 msgstr "Bestellzeile"
 
-#: rero_ils/modules/acquisition/acq_receipt_lines/jsonschemas/acq_receipt_lines/acq_receipt_line-v0.0.1.json:98
+#: rero_ils/modules/acquisition/acq_receipt_lines/jsonschemas/acq_receipt_lines/acq_receipt_line-v0.0.1.json:97
 #: rero_ils/modules/vendors/jsonschemas/vendors/vendor-v0.0.1.json:429
 msgid "VAT rate"
 msgstr "Mehrwertsteuersatz"
 
-#: rero_ils/modules/acquisition/acq_receipt_lines/jsonschemas/acq_receipt_lines/acq_receipt_line-v0.0.1.json:100
+#: rero_ils/modules/acquisition/acq_receipt_lines/jsonschemas/acq_receipt_lines/acq_receipt_line-v0.0.1.json:99
 msgid "percentage of VAT rate to apply on this receipt line"
 msgstr "MwSt. (als Prozentsatz), die auf diese Eingangszeile anzuwenden ist"
 
-#: rero_ils/modules/acquisition/acq_receipt_lines/jsonschemas/acq_receipt_lines/acq_receipt_line-v0.0.1.json:118
+#: rero_ils/modules/acquisition/acq_receipt_lines/jsonschemas/acq_receipt_lines/acq_receipt_line-v0.0.1.json:117
 msgid "Receipt line date"
 msgstr "Datum der Eingangszeile"
 
-#: rero_ils/modules/acquisition/acq_receipt_lines/jsonschemas/acq_receipt_lines/acq_receipt_line-v0.0.1.json:128
+#: rero_ils/modules/acquisition/acq_receipt_lines/jsonschemas/acq_receipt_lines/acq_receipt_line-v0.0.1.json:127
 #: rero_ils/modules/acquisition/budgets/jsonschemas/budgets/budget-v0.0.1.json:66
 #: rero_ils/modules/acquisition/budgets/jsonschemas/budgets/budget-v0.0.1.json:84
 #: rero_ils/modules/collections/jsonschemas/collections/collection-v0.0.1.json:188
@@ -5073,7 +5073,7 @@ msgid "Should be in the following format: 2022-12-31 (YYYY-MM-DD)."
 msgstr ""
 "Das Datum muss im folgenden Format angegeben werden: 2022-12-31 (JJJJ-MM-TT)."
 
-#: rero_ils/modules/acquisition/acq_receipt_lines/jsonschemas/acq_receipt_lines/acq_receipt_line-v0.0.1.json:175
+#: rero_ils/modules/acquisition/acq_receipt_lines/jsonschemas/acq_receipt_lines/acq_receipt_line-v0.0.1.json:174
 #: rero_ils/modules/vendors/jsonschemas/vendors/vendor-v0.0.1.json:139
 msgid "receipt_note"
 msgstr "Anmerkung zum Eingang"
@@ -10834,7 +10834,7 @@ msgstr ""
 "Exemplar wird gesammelt oder nicht; dies deaktiviert die Bearbeitung der "
 "Ressource."
 
-#: rero_ils/modules/libraries/api.py:85
+#: rero_ils/modules/libraries/api.py:84
 msgid "Opening times must be specified for an open exception date."
 msgstr "Für eine offene Ausnahme müssen die Öffnungszeiten angegeben werden."
 
@@ -11382,39 +11382,39 @@ msgstr ""
 msgid "<i class=\"fa-solid fa-at\"></i>"
 msgstr "<i class=\"fa-solid fa-at\"></i>"
 
-#: rero_ils/modules/migrations/api.py:26
+#: rero_ils/modules/migrations/api.py:25
 msgid "created"
 msgstr "erstellt"
 
-#: rero_ils/modules/migrations/api.py:27
+#: rero_ils/modules/migrations/api.py:26
 msgid "quality control"
 msgstr "Qualitätskontrolle"
 
-#: rero_ils/modules/migrations/api.py:28
+#: rero_ils/modules/migrations/api.py:27
 msgid "document deduplication"
 msgstr "Dokumentdeduplizierung"
 
-#: rero_ils/modules/migrations/api.py:29
+#: rero_ils/modules/migrations/api.py:28
 msgid "done"
 msgstr "fertig"
 
-#: rero_ils/modules/migrations/data/api.py:37
+#: rero_ils/modules/migrations/data/api.py:27
 msgid "error"
 msgstr "Fehler"
 
-#: rero_ils/modules/migrations/data/api.py:38
+#: rero_ils/modules/migrations/data/api.py:28
 msgid "check"
 msgstr "zu prüfen"
 
-#: rero_ils/modules/migrations/data/api.py:39
+#: rero_ils/modules/migrations/data/api.py:29
 msgid "multiple match"
 msgstr "Mehrfachübereinstimmung"
 
-#: rero_ils/modules/migrations/data/api.py:40
+#: rero_ils/modules/migrations/data/api.py:30
 msgid "no match"
 msgstr "keine Übereinstimmung"
 
-#: rero_ils/modules/migrations/data/api.py:41
+#: rero_ils/modules/migrations/data/api.py:31
 msgid "match"
 msgstr "Übereinstimmung"
 
@@ -13160,10 +13160,6 @@ msgstr "Bibliotheksverbund, Kundentyp und Ablaufdatum (zusammengefasst)"
 msgid "My Account"
 msgstr "Mein Konto"
 
-#: rero_ils/theme/views.py:86 rero_ils/theme/views.py:113
-msgid "THEME_SITENAME"
-msgstr "THEME_SITENAME"
-
 #: rero_ils/theme/templates/rero_ils/_editor_button_actions.html:7
 msgid "JSON"
 msgstr "JSON"
@@ -13438,3 +13434,6 @@ msgstr "Ihre Bibliothek"
 #: rero_ils/theme/templates/security/email/reset_notice.html:9
 msgid "Your password has been successfully reset."
 msgstr "Ihr Passwort wurde erfolgreich zurückgesetzt."
+
+#~ msgid "THEME_SITENAME"
+#~ msgstr "THEME_SITENAME"
