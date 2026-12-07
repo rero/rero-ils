@@ -271,6 +271,5 @@ class Dispatcher:
             ctx_data=context,
             template=notification.get_template_path(),
         )
-        delay = context.get("delay", 0)
-        task_send_email.apply_async((msg.__dict__,), countdown=delay)
+        task_send_email.apply_async((msg.__dict__,))
         return True, [(RecipientType.TO, addr) for addr in recipients]
