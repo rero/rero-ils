@@ -12,9 +12,13 @@ from freezegun import freeze_time
 from jsonschema.exceptions import ValidationError
 
 from rero_ils.modules.items.api import Item
+from rero_ils.modules.loans.models import LoanState
 from rero_ils.modules.notifications.api import Notification
 from rero_ils.modules.notifications.dispatcher import Dispatcher
 from rero_ils.modules.notifications.models import NotificationType
+from rero_ils.modules.notifications.subclasses.at_desk import (
+    AtDeskCirculationNotification,
+)
 from rero_ils.modules.notifications.subclasses.availability import (
     AvailabilityCirculationNotification,
 )
@@ -24,6 +28,8 @@ from rero_ils.modules.notifications.subclasses.circulation import (
 from rero_ils.modules.notifications.subclasses.claim_issue import (
     ClaimSerialIssueNotification,
 )
+from rero_ils.modules.notifications.utils import get_notification
+from rero_ils.modules.patrons.dumpers import PatronNotificationDumper
 from rero_ils.modules.utils import get_ref_for_pid
 
 
@@ -105,6 +111,25 @@ def test_notification_email_availability(notification_availability_sion, lib_sio
     with freeze_time(datetime.now(UTC) + timedelta(minutes=6)):
         Dispatcher.dispatch_notifications([notification_availability_sion.pid])
     assert mailbox[0].recipients == [patron_sion.dumps()["email"]]
+
+
+def test_notification_at_desk_uses_its_loan(loan_validated_sion, loc_public_sion, patron_sion):
+    """Test AT_DESK notification relies on its loan, not on the loans index."""
+    notification = get_notification(loan_validated_sion, NotificationType.AT_DESK)
+
+    # An outdated loans index doesn't find the request on the item yet.
+    with mock.patch.object(Item, "get_first_loan_by_state", return_value=None):
+        assert notification.can_be_cancelled() == (False, None)
+        context = AtDeskCirculationNotification.get_notification_context(notifications=[notification])
+    assert "delay" not in context
+    loan_ctx = context["loans"][0]
+    assert loan_ctx["pickup_name"] == loc_public_sion.get("pickup_name", loc_public_sion.get("name"))
+    assert loan_ctx["patron"] == patron_sion.dumps(dumper=PatronNotificationDumper())
+
+    # The notification is cancelled once its loan isn't AT_DESK anymore.
+    notification.loan["state"] = LoanState.ITEM_ON_LOAN
+    can_cancel, _ = notification.can_be_cancelled()
+    assert can_cancel
 
 
 def test_notification_email_aggregated(
