@@ -104,6 +104,10 @@ class Dispatcher:
             if not resend:
                 return
 
+        # Keep the notification unprocessed: a later run will send it.
+        if not notification.is_due():
+            return
+
         # 2. Check if we really need to process the notifications in the case
         #    of asynchronous notifications. If not, then update the
         #    notification 'status' and stop the notification processing.

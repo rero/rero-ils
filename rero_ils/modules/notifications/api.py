@@ -171,6 +171,13 @@ class Notification(IlsRecord, ABC):
         """
         raise NotImplementedError()
 
+    def is_due(self):
+        """Determine if the notification can be sent now.
+
+        :return True if the notification is ready to be sent.
+        """
+        return True
+
     @abstractmethod
     def get_template_path(self):
         """Get the template file to use to render the notification.
