@@ -18,16 +18,38 @@ class IndexerDumper(Dumper):
     """Document indexer."""
 
     @staticmethod
+    def _resource_flags(item_locations, online_location_pids):
+        """Tell whether the items give online or physical resources.
+
+        An item is online when its location or its temporary location is online.
+
+        :param item_locations: a (location pid, temporary location pid) pair
+            for each item of the standard and serial holdings, and a
+            (location pid, None) pair for each of these holdings without items.
+        :param online_location_pids: the pids of the online locations.
+        :return: a (has_online_resource, has_physical_resource) pair.
+        """
+        online_items = [
+            location_pid in online_location_pids or temporary_location_pid in online_location_pids
+            for location_pid, temporary_location_pid in item_locations
+        ]
+        return any(online_items), not all(online_items) if online_items else False
+
+    @staticmethod
     def _process_holdings(record, data):
         """Add holding information to the indexed record."""
         from rero_ils.modules.holdings.api import HoldingsSearch
+        from rero_ils.modules.holdings.models import HoldingTypes
         from rero_ils.modules.items.api.api import ItemsSearch
         from rero_ils.modules.items.models import ItemNoteTypes
+        from rero_ils.modules.locations.api import LocationsSearch
 
         holdings = []
+        item_locations = []
         search_holdings = HoldingsSearch().filter("term", document__pid=record["pid"]).source().scan()
         for holding in search_holdings:
             holding = holding.to_dict()
+            temporary_location_pids = []
             hold_data = {
                 "pid": holding["pid"],
                 "location": {
@@ -64,6 +86,7 @@ class IndexerDumper(Dumper):
             search_items = ItemsSearch().filter("term", holding__pid=holding["pid"]).scan()
             for item in search_items:
                 item = item.to_dict()
+                temporary_location_pids.append(item.get("temporary_location", {}).get("pid"))
                 item_data = {
                     "pid": item["pid"],
                     "barcode": item["barcode"],
@@ -96,7 +119,23 @@ class IndexerDumper(Dumper):
                 ]:
                     item_data["notes"] = public_notes_content
                 hold_data.setdefault("items", []).append(item_data)
+            if holding["holdings_type"] in [HoldingTypes.STANDARD, HoldingTypes.SERIAL]:
+                location_pid = holding["location"]["pid"]
+                item_locations.extend(
+                    [(location_pid, pid) for pid in temporary_location_pids] or [(location_pid, None)]
+                )
             holdings.append(hold_data)
+
+        location_pids = {pid for pair in item_locations for pid in pair if pid}
+        online_location_pids = set()
+        if location_pids:
+            query = (
+                LocationsSearch().filter("terms", pid=list(location_pids)).filter("term", is_online=True).source("pid")
+            )
+            online_location_pids = {hit.pid for hit in query[: len(location_pids)].execute()}
+        data["has_online_resource"], data["has_physical_resource"] = IndexerDumper._resource_flags(
+            item_locations, online_location_pids
+        )
 
         if holdings:
             data["holdings"] = holdings
