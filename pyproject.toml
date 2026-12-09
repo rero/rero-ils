@@ -49,7 +49,7 @@ dependencies = [
     "invenio-rest>=3.0.0",
     # Invenio auth bundle
     "invenio-access>=4.0.0",
-    "invenio-accounts>=6.0.0,<10.0.0",
+    "invenio-accounts>=6.0.0",
     "invenio-oauth2server>=6.1.0",
     "invenio-oauthclient>=5.0.0",
     # Invenio metadata bundle
