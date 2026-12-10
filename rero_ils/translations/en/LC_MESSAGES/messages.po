@@ -16,9 +16,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: rero-ils 0.9.1\n"
-"Report-Msgid-Bugs-To: software@rero.ch\n"
+"Report-Msgid-Bugs-To: pascal.repond@rero.ch\n"
 "POT-Creation-Date: 2026-12-07 10:47+0000\n"
-"PO-Revision-Date: 2026-11-19 10:50+0000\n"
+"PO-Revision-Date: 2026-12-11 14:51+0000\n"
 "Last-Translator: Pascal Repond "
 "<pascalrepond@users.noreply.hosted.weblate.org>\n"
 "Language-Team: English <https://hosted.weblate.org/projects/rero_plus/rero-"
@@ -29,7 +29,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Generated-By: Babel 2.18.0\n"
-"X-Generator: Weblate 2026.12.dev0\n"
+"X-Generator: Weblate 2026.12.2.dev0\n"
 
 #: rero_ils/accounts_views.py:48
 msgid "The 2 passwords are not identical."
@@ -6800,7 +6800,7 @@ msgstr "facsimilist"
 
 #: rero_ils/modules/documents/jsonschemas/documents/document_contribution_role-v0.0.1.json:470
 msgid "fds"
-msgstr "fds"
+msgstr "film distributor"
 
 #: rero_ils/modules/documents/jsonschemas/documents/document_contribution_role-v0.0.1.json:474
 msgid "fmd"
@@ -6948,7 +6948,7 @@ msgstr "platemaker"
 
 #: rero_ils/modules/documents/jsonschemas/documents/document_contribution_role-v0.0.1.json:618
 msgid "ppm"
-msgstr "printmaker"
+msgstr "papermaker"
 
 #: rero_ils/modules/documents/jsonschemas/documents/document_contribution_role-v0.0.1.json:622
 msgid "ppt"
@@ -6964,7 +6964,7 @@ msgstr "presenter"
 
 #: rero_ils/modules/documents/jsonschemas/documents/document_contribution_role-v0.0.1.json:634
 msgid "prg"
-msgstr "performer"
+msgstr "programmer"
 
 #: rero_ils/modules/documents/jsonschemas/documents/document_contribution_role-v0.0.1.json:638
 msgid "prm"
@@ -7036,7 +7036,7 @@ msgstr "sound designer"
 
 #: rero_ils/modules/documents/jsonschemas/documents/document_contribution_role-v0.0.1.json:706
 msgid "sgd"
-msgstr "restager"
+msgstr "stage director"
 
 #: rero_ils/modules/documents/jsonschemas/documents/document_contribution_role-v0.0.1.json:710
 msgid "sll"
