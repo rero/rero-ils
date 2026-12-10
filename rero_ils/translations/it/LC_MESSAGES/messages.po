@@ -17,9 +17,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: rero-ils 0.9.1\n"
-"Report-Msgid-Bugs-To: software@rero.ch\n"
+"Report-Msgid-Bugs-To: pascal.repond@rero.ch\n"
 "POT-Creation-Date: 2026-12-07 10:47+0000\n"
-"PO-Revision-Date: 2026-11-19 10:50+0000\n"
+"PO-Revision-Date: 2026-12-11 14:51+0000\n"
 "Last-Translator: Pascal Repond "
 "<pascalrepond@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Italian <https://hosted.weblate.org/projects/rero_plus/rero-"
@@ -30,7 +30,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Generated-By: Babel 2.18.0\n"
-"X-Generator: Weblate 2026.12.dev0\n"
+"X-Generator: Weblate 2026.12.2.dev0\n"
 
 #: rero_ils/accounts_views.py:48
 msgid "The 2 passwords are not identical."
@@ -6679,7 +6679,7 @@ msgstr "collotipista"
 
 #: rero_ils/modules/documents/jsonschemas/documents/document_contribution_role-v0.0.1.json:330
 msgid "cwt"
-msgstr "autore di commento aggiunto"
+msgstr "autore di commento"
 
 #: rero_ils/modules/documents/jsonschemas/documents/document_contribution_role-v0.0.1.json:334
 msgid "cmm"
@@ -6951,7 +6951,7 @@ msgstr "partecipante a una tavola rotonda"
 
 #: rero_ils/modules/documents/jsonschemas/documents/document_contribution_role-v0.0.1.json:602
 msgid "pat"
-msgstr "sponsor"
+msgstr "mecenate"
 
 #: rero_ils/modules/documents/jsonschemas/documents/document_contribution_role-v0.0.1.json:606
 msgid "pbd"
@@ -6987,7 +6987,7 @@ msgstr "programmatore"
 
 #: rero_ils/modules/documents/jsonschemas/documents/document_contribution_role-v0.0.1.json:638
 msgid "prm"
-msgstr "incisore"
+msgstr "incisore (arti visive)"
 
 #: rero_ils/modules/documents/jsonschemas/documents/document_contribution_role-v0.0.1.json:642
 msgid "prn"
