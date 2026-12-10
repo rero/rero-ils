@@ -274,7 +274,22 @@
       "widget": {
         "formlyConfig": {
           "props": {
-            "containerCssClass": "ui:grid ui:grid-cols-12 ui:gap-2"
+            "containerCssClass": "ui:grid ui:grid-cols-12 ui:gap-2",
+            "validation": {
+              "validators": {
+                "imageUrl": {
+                  "key": "url",
+                  "when": {
+                    "content": [
+                      "coverImage"
+                    ],
+                    "type": [
+                      "relatedResource"
+                    ]
+                  }
+                }
+              }
+            }
           }
         }
       }

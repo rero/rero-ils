@@ -196,3 +196,11 @@
   </div>
   {%- endif %}
 {% endmacro %}
+
+{# Cover image of a document, replaced by the document type icon if it cannot be loaded (see image_placeholder.js) #}
+{% macro cover_image(document) %}
+  {%- set cover = document | get_cover_art %}
+  {%- set placeholder = url_for('static', filename='images/icon_%s.svg' % (document | document_main_type(false))) %}
+  <img class="img-fluid img-thumbnail thumb"
+    {% if cover %}src="{{ cover }}" data-placeholder="{{ placeholder }}"{% else %}src="{{ placeholder }}"{% endif %}>
+{%- endmacro %}
