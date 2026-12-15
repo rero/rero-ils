@@ -429,7 +429,7 @@ def test_trans_electronic_locator(app):
             },
             {
                 "content": "webSite",
-                "type": "relatedResource",
+                "type": "versionOfResource",
                 "url": "https://archives.memovs.ch/detail/urn:avn:75864",
             },
         ],
@@ -935,6 +935,7 @@ def test_full_transformation(app):
     # reflects the RDA content type (rdaco:1023, moving image -> film)
     assert result["electronicLocator"][0]["content"] == "coverImage"
     assert result["electronicLocator"][1]["content"] == "film"
+    assert result["electronicLocator"][1]["type"] == "versionOfResource"
     assert result["electronicLocator"][1]["url"] == "https://archives.memovs.ch/detail/urn:avn:75864"
     assert "link" not in result
     # bf:note is handled by ApiMemovs.sync_local_field, not stored in the document
