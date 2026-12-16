@@ -454,9 +454,10 @@ class Transformation:
     def trans_electronic_locator(self):
         """Map thumbnail and landingPage locators to electronicLocator entries.
 
-        thumbnail always maps to coverImage. landingPage's content reflects
-        the RDA content type code (e.g. film, photography, audio), falling
-        back to webSite when the code is absent or unrecognised.
+        thumbnail always maps to a coverImage related resource. landingPage
+        gives access to the digitised resource, so it is a versionOfResource;
+        its content reflects the RDA content type code (e.g. film, photography,
+        audio), falling back to webSite when the code is absent or unrecognised.
         """
         electronic_locators = []
 
@@ -477,7 +478,7 @@ class Transformation:
                         (_LOCATOR_CONTENT_MAP[code] for code in self._content_codes() if code in _LOCATOR_CONTENT_MAP),
                         "webSite",
                     )
-                    locator = {"content": content, "type": "relatedResource", "url": url}
+                    locator = {"content": content, "type": "versionOfResource", "url": url}
                     electronic_locators.append(locator)
 
         if electronic_locators:
