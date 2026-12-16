@@ -20,6 +20,7 @@ from werkzeug.local import LocalProxy
 
 from rero_ils.modules.patrons.models import CommunicationChannel
 from rero_ils.modules.users.api import User
+from rero_ils.modules.users.models import UserRole
 
 from ..patrons.api import Patron
 from ..providers import append_fixtures_new_identifiers
@@ -157,9 +158,8 @@ def users_validate(jsonfile, verbose, debug):
                 and patron.get("additional_communication_email") is None
             ):
                 raise ValidationError("At least one email should be defined for an email communication channel.")
-            librarian_roles = [Patron.ROLE_SYSTEM_LIBRARIAN, Patron.ROLE_LIBRARIAN]
             roles = data.get("roles", [])
-            if any(role in librarian_roles for role in roles):
+            if any(role in UserRole.PROFESSIONAL_ROLES for role in roles):
                 if not data.get("libraries"):
                     raise ValidationError("Missing libraries")
                 # test multiple librarien, roles for same user

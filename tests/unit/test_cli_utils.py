@@ -3,6 +3,7 @@
 
 """Test cli."""
 
+import json
 from os.path import dirname, join
 
 from click.testing import CliRunner
@@ -18,6 +19,8 @@ from rero_ils.modules.cli.utils import (
     needs_spdx_header,
     token_create,
 )
+from rero_ils.modules.patrons.cli import users_validate
+from rero_ils.modules.users.models import UserRole
 
 
 def test_cli_validate(app):
@@ -108,6 +111,43 @@ def test_cli_create_documents_items_lofi(app, loc_public_martigny, item_type_sta
         "local_fields",
         "    ok    : 2",
         "    errors: 2",
+    ]
+
+
+def test_cli_create_documents_items_lofi_stop_on_error(app):
+    """Test create documents with items lofis cli stops at the first error."""
+    runner = CliRunner()
+    file_name = join(dirname(__file__), "../data/documents_items_lofi.json")
+
+    res = runner.invoke(create_documents_with_items_lofis_cli, [file_name])
+    assert res.exit_code == 1
+    assert res.output.strip().split("\n")[1:] == ["'type' is a required property"]
+
+
+def test_cli_users_validate(app, tmp_path):
+    """Test users validation cli."""
+    librarian = {
+        "pid": "1",
+        "first_name": "Jane",
+        "last_name": "Doe",
+        "birth_date": "1990-01-01",
+        "username": "jdoe",
+        "roles": [UserRole.PROFESSIONAL_READ_ONLY],
+    }
+    librarian_with_library = {
+        **librarian,
+        "pid": "2",
+        "username": "jsmith",
+        "libraries": [{"$ref": "https://bib.rero.ch/api/libraries/1"}],
+    }
+    users_file = tmp_path / "users.json"
+    users_file.write_text(json.dumps([librarian, librarian_with_library]))
+
+    res = CliRunner().invoke(users_validate, [str(users_file), "-d"])
+    assert res.exit_code == 0
+    assert res.output.strip().split("\n")[1:] == [
+        "Error validate in record: 0 pid: 1 username: jdoe",
+        "Missing libraries",
     ]
 
 

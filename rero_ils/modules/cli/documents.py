@@ -303,7 +303,7 @@ def create_document_with_items_lofis(
         if error_file_doc:
             error_file_doc.write(data)
         if not dont_stop_on_error:
-            click.echo(errors["documents"][-1], fg="red")
+            click.secho(errors["documents"][-1], fg="red")
             sys.exit(1)
     return pids, errors
 
