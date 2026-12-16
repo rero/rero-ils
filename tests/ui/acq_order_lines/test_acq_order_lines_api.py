@@ -26,6 +26,11 @@ def test_build_total_amount():
     AcqOrderLine._build_total_amount(data)
     assert data["total_amount"] == 0.30
 
+    # A missing amount or quantity is left to the JSON schema validation
+    for data in [{"quantity": 3}, {"amount": 10.50}]:
+        AcqOrderLine._build_total_amount(data)
+        assert "total_amount" not in data
+
 
 def test_order_line_properties(
     acq_order_fiction_martigny,

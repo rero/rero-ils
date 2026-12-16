@@ -16,7 +16,13 @@ class AcqOrderLineValidationExtension(RecordExtension):
 
     @staticmethod
     def _check_balance(record):
-        """Check if parent account balance has enough money."""
+        """Check if parent account balance has enough money.
+
+        A missing amount or quantity is left to the JSON schema validation.
+        """
+        if "amount" not in record or "quantity" not in record:
+            return
+
         # compute the total amount of the order line
         record["total_amount"] = round(record["amount"] * record["quantity"] - record.get("discount_amount", 0), 2)
 
