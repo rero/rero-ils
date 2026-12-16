@@ -1007,7 +1007,7 @@ class JsonWriter:
                 self.file_handle.write(f"\n{' '.ljust(self.indent)}")
                 self.file_handle.write(line)
         else:
-            self.file_handle.write(dumps(data), separators=(",", ":"))
+            self.file_handle.write(dumps(data, separators=(",", ":")))
         self.count += 1
 
     def close(self):
