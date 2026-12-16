@@ -6,6 +6,8 @@
 
 import hashlib
 
+from werkzeug.utils import cached_property
+
 from rero_ils.filter import format_date_filter
 from rero_ils.modules.documents.dumpers import document_title_dumper
 from rero_ils.modules.items.dumpers import ItemNotificationDumper
@@ -30,6 +32,19 @@ class BookingCirculationNotification(CirculationNotification):
     Booking notification works synchronously. This means it will be send just
     after the creation. This also means that it should never be aggregated.
     """
+
+    @cached_property
+    def request_loan(self):
+        """Get the request loan of the item.
+
+        The notification is created on the checked-in loan, the request is
+        another loan of the item.
+        """
+        return (
+            self.item.get_first_loan_by_state(LoanState.ITEM_AT_DESK)
+            or self.item.get_first_loan_by_state(LoanState.ITEM_IN_TRANSIT_FOR_PICKUP)
+            or self.item.get_first_loan_by_state(LoanState.PENDING)
+        )
 
     @property
     def aggregation_key(self):

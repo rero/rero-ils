@@ -15,6 +15,7 @@ from invenio_accounts.testutils import login_user_via_session
 from rero_ils.modules.acquisition.budgets.permissions import (
     search_action as budget_search_action,
 )
+from rero_ils.modules.entities.remote_entities.utils import MEF_REQUEST_TIMEOUT
 from rero_ils.modules.permissions import PermissionContext, can_use_debug_mode
 from rero_ils.modules.receivers import process_boosting
 from rero_ils.modules.users.models import UserRole
@@ -191,15 +192,30 @@ def test_permission_management(client, system_librarian_martigny):
 
 @mock.patch("rero_ils.modules.decorators.login_and_librarian", mock.MagicMock())
 @mock.patch("requests.get")
-def test_proxy(mock_get, client):
+def test_proxy(mock_get, app, client, entity_person):
     """Test proxy."""
     response = client.get(url_for("api_blueprint.proxy"))
     assert response.status_code == 400
     assert response.json["message"] == "Missing `url` parameter"
 
+    # Only URIs of the entity types configured for MEF are accepted.
+    response = client.get(url_for("api_blueprint.proxy", url="https://mef.rero.ch/api/unknown/idref/223977268"))
+    assert response.status_code == 400
+
+    # An entity already known locally is served without calling MEF.
+    url = "https://mef.rero.ch/api/agents/idref/223977268"
+    response = client.get(url_for("api_blueprint.proxy", url=url))
+    assert response.status_code == 200
+    assert response.json == {"metadata": entity_person["idref"]}
+    mock_get.assert_not_called()
+
+    # An entity unknown locally is fetched from the configured MEF server.
+    url = "https://other.host/api/agents/idref/unknown"
+    mef_url = app.config["RERO_ILS_MEF_CONFIG"]["agents"]["base_url"]
     mock_get.return_value = mock_response(status=418)
-    response = client.get(url_for("api_blueprint.proxy", url="http://mocked.url"))
+    response = client.get(url_for("api_blueprint.proxy", url=url))
     assert response.status_code == 418
+    mock_get.assert_called_once_with(f"{mef_url}/idref/unknown", timeout=MEF_REQUEST_TIMEOUT)
 
 
 def test_wiki_not_registered_on_api_app(app, client):

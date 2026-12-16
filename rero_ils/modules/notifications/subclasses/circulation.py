@@ -12,7 +12,7 @@ from werkzeug.utils import cached_property
 from rero_ils.modules.documents.api import Document
 from rero_ils.modules.items.api import Item
 from rero_ils.modules.libraries.api import Library
-from rero_ils.modules.loans.api import Loan, LoanState
+from rero_ils.modules.loans.api import Loan
 from rero_ils.modules.locations.api import Location
 from rero_ils.modules.patrons.api import Patron
 from rero_ils.modules.utils import extracted_data_from_ref
@@ -222,12 +222,3 @@ class CirculationNotification(Notification, ABC):
     def document(self):
         """Shortcut for document of the notification."""
         return Document.get_record_by_pid(self.document_pid)
-
-    @cached_property
-    def request_loan(self):
-        """Get the request loan related to this notification."""
-        return (
-            self.item.get_first_loan_by_state(LoanState.ITEM_AT_DESK)
-            or self.item.get_first_loan_by_state(LoanState.ITEM_IN_TRANSIT_FOR_PICKUP)
-            or self.item.get_first_loan_by_state(LoanState.PENDING)
-        )

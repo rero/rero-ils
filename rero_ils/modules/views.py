@@ -9,7 +9,7 @@ import polib
 import requests
 from flask import Blueprint, abort, current_app, jsonify, make_response, request
 
-from rero_ils.modules.utils import cached, get_all_roles
+from rero_ils.modules.utils import cached, get_all_roles, get_mef_url
 
 from .decorators import (
     check_authentication,
@@ -17,6 +17,8 @@ from .decorators import (
     check_permission,
     parse_permission_payload,
 )
+from .entities.remote_entities.api import RemoteEntity
+from .entities.remote_entities.utils import MEF_REQUEST_TIMEOUT, extract_data_from_mef_uri
 from .patrons.api import Patron
 from .permissions import (
     PermissionContext,
@@ -124,11 +126,16 @@ def permissions_by_patron(patron_pid):
 @api_blueprint.route("/proxy")
 @check_logged_as_librarian
 def proxy():
-    """Proxy to get record metadata from MEF server."""
+    """Get record metadata of a MEF URI, from the local entity if it exists."""
     if not (url := request.args.get("url")):
         abort(400, "Missing `url` parameter")
-    url = url.replace("mef.rero.ch", current_app.config["RERO_ILS_MEF_REF_BASE_URL"])
-    response = requests.get(url)
+    # Only the path is used: the request always goes to the configured MEF server.
+    entity_type, source, pid = extract_data_from_mef_uri(url)
+    if not (base_url := get_mef_url(entity_type)):
+        abort(400, "Invalid MEF URI")
+    if entity := RemoteEntity.get_entity(source, pid):
+        return jsonify({"metadata": entity[source]})
+    response = requests.get(f"{base_url}/{source}/{pid}", timeout=MEF_REQUEST_TIMEOUT)
     return make_response(response.content, response.status_code)
 
 

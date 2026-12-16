@@ -4,6 +4,8 @@
 
 """API for manipulating "availability" circulation notifications."""
 
+from datetime import UTC, datetime, timedelta
+
 import ciso8601
 
 from rero_ils.modules.documents.dumpers import document_title_dumper
@@ -11,7 +13,7 @@ from rero_ils.modules.items.dumpers import ItemNotificationDumper
 from rero_ils.modules.libraries.dumpers import LibraryCirculationNotificationDumper
 from rero_ils.modules.patrons.dumpers import PatronNotificationDumper
 
-from ..models import NotificationChannel, NotificationType
+from ..models import NotificationChannel
 from .circulation import CirculationNotification
 
 
@@ -43,6 +45,19 @@ class AvailabilityCirculationNotification(CirculationNotification):
         # we don't find any reasons to cancel this notification
         return False, None
 
+    def is_due(self):
+        """Check if the pickup library sending delay has elapsed.
+
+        The delay is set in minutes in the library notification settings.
+        Without pickup location, the notification is due so that it gets
+        cancelled.
+        """
+        if not self.pickup_location:
+            return True
+        settings = self.pickup_library.get("notification_settings", [])
+        delay = next((s.get("delay", 0) for s in settings if s["type"] == self.type), 0)
+        return self.created + timedelta(minutes=delay) <= datetime.now(UTC)
+
     @classmethod
     def get_notification_context(cls, notifications=None):
         """Get the context to render the notification template.
@@ -67,14 +82,7 @@ class AvailabilityCirculationNotification(CirculationNotification):
             "patron": patron.dumps(dumper=PatronNotificationDumper()),
             "library": library.dumps(dumper=LibraryCirculationNotificationDumper()),
             "loans": [],
-            "delay": 0,
         }
-        # Availability notification could be sent with a delay. We need to find
-        # this delay into the library notifications settings and convert it
-        # from minutes to seconds.
-        for setting in library.get("notification_settings", []):
-            if setting["type"] == NotificationType.AVAILABILITY:
-                context["delay"] = setting.get("delay", 0) * 60
         # Add metadata for any ``notification.loan`` of the notifications list
         item_dumper = ItemNotificationDumper()
         for notification in notifications:

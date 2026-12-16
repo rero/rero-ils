@@ -10,6 +10,7 @@ from flask import url_for
 
 from rero_ils.modules.entities.dumpers import indexer_dumper
 from rero_ils.modules.entities.models import EntityType
+from rero_ils.modules.entities.remote_entities.utils import MEF_REQUEST_TIMEOUT
 from tests.utils import get_json, mock_response, postdata, to_relative_url
 
 
@@ -147,3 +148,4 @@ def test_remote_search_proxy(
         )
     )
     assert response.status_code == 404
+    assert mock_search_concept_get.call_args.kwargs["timeout"] == MEF_REQUEST_TIMEOUT

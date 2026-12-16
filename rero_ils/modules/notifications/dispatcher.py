@@ -104,6 +104,10 @@ class Dispatcher:
             if not resend:
                 return
 
+        # Keep the notification unprocessed: a later run will send it.
+        if not notification.is_due():
+            return
+
         # 2. Check if we really need to process the notifications in the case
         #    of asynchronous notifications. If not, then update the
         #    notification 'status' and stop the notification processing.
@@ -267,6 +271,5 @@ class Dispatcher:
             ctx_data=context,
             template=notification.get_template_path(),
         )
-        delay = context.get("delay", 0)
-        task_send_email.apply_async((msg.__dict__,), countdown=delay)
+        task_send_email.apply_async((msg.__dict__,))
         return True, [(RecipientType.TO, addr) for addr in recipients]
