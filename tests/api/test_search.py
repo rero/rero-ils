@@ -4,6 +4,7 @@
 """Search tests."""
 
 from unittest import mock
+from urllib.parse import parse_qs, urlparse
 
 from flask import url_for
 
@@ -275,3 +276,22 @@ def test_search_special_chars_not_rejected(client):
     # ' — apostrophe in text values (e.g. O'Brien)
     res = client.get(f"{base_url}?q=author:O'Brien")
     assert res.status_code == 200
+
+
+@mock.patch(
+    "invenio_records_rest.views.verify_record_permission",
+    mock.MagicMock(return_value=VerifyRecordPermissionPatch),
+)
+def test_search_links_keep_request_args(client, doc_title_travailleurs, doc_title_travailleuses):
+    """Test that the pagination links keep the arguments of the request."""
+    list_url = url_for("invenio_records_rest.doc_list", simple="1", view="global", size=1, page=1)
+    # the url_for() options must not reach the links
+    links = get_json(client.get(f"{list_url}&endpoint=x&_anchor=x"))["links"]
+    for name, page in [("self", "1"), ("next", "2")]:
+        url = urlparse(links[name])
+        args = parse_qs(url.query)
+        assert args.get("simple") == ["1"]
+        assert args.get("view") == ["global"]
+        assert args.get("page") == [page]
+        assert "endpoint" not in args
+        assert not url.fragment
