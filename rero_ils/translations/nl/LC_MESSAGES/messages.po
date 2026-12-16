@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: rero-ils 0.9.1\n"
 "Report-Msgid-Bugs-To: software@rero.ch\n"
-"POT-Creation-Date: 2026-12-07 10:47+0000\n"
+"POT-Creation-Date: 2026-12-16 13:00+0000\n"
 "PO-Revision-Date: 2024-02-23 17:02+0000\n"
 "Last-Translator: LievenSmets <lievensmets@me.com>\n"
 "Language-Team: Dutch <https://hosted.weblate.org/projects/rero_plus/rero-ils/"
@@ -430,7 +430,7 @@ msgid "Subject"
 msgstr "Onderwerp"
 
 #: rero_ils/config.py:4415
-#: rero_ils/modules/collections/templates/rero_ils/detailed_view_collections.html:78
+#: rero_ils/modules/collections/templates/rero_ils/detailed_view_collections.html:75
 #: rero_ils/modules/holdings/jsonschemas/holdings/holding-v0.0.1.json:54
 #: rero_ils/modules/items/jsonschemas/items/item-v0.0.1.json:74
 #: rero_ils/modules/operation_logs/jsonschemas/operation_logs/operation_log-v0.0.1.json:483
@@ -5470,12 +5470,12 @@ msgstr ""
 msgid "Date"
 msgstr "Datum"
 
-#: rero_ils/modules/collections/templates/rero_ils/detailed_view_collections.html:74
+#: rero_ils/modules/collections/templates/rero_ils/detailed_view_collections.html:71
 #: rero_ils/modules/items/jsonschemas/items/item-v0.0.1.json:49
 msgid "Barcode"
 msgstr "Barcode"
 
-#: rero_ils/modules/collections/templates/rero_ils/detailed_view_collections.html:81
+#: rero_ils/modules/collections/templates/rero_ils/detailed_view_collections.html:78
 #: rero_ils/modules/holdings/jsonschemas/holdings/holding-v0.0.1.json:58
 #: rero_ils/modules/items/jsonschemas/items/item-v0.0.1.json:88
 #, fuzzy
@@ -7229,7 +7229,7 @@ msgid "Supplements to"
 msgstr ""
 
 #: rero_ils/modules/documents/jsonschemas/documents/document_document_relation-v0.0.1.json:32
-#: rero_ils/modules/documents/templates/rero_ils/detailed_view_documents.html:147
+#: rero_ils/modules/documents/templates/rero_ils/detailed_view_documents.html:144
 msgid "Supplement to"
 msgstr ""
 
@@ -7266,7 +7266,7 @@ msgstr ""
 
 #: rero_ils/modules/documents/jsonschemas/documents/document_document_relation-v0.0.1.json:103
 #: rero_ils/modules/documents/jsonschemas/documents/document_document_relation-v0.0.1.json:107
-#: rero_ils/modules/documents/templates/rero_ils/detailed_view_documents.html:132
+#: rero_ils/modules/documents/templates/rero_ils/detailed_view_documents.html:129
 msgid "Issued with"
 msgstr ""
 
@@ -7278,7 +7278,7 @@ msgstr ""
 
 #: rero_ils/modules/documents/jsonschemas/documents/document_document_relation-v0.0.1.json:128
 #: rero_ils/modules/documents/jsonschemas/documents/document_document_relation-v0.0.1.json:132
-#: rero_ils/modules/documents/templates/rero_ils/detailed_view_documents.html:137
+#: rero_ils/modules/documents/templates/rero_ils/detailed_view_documents.html:134
 msgid "Preceded by"
 msgstr ""
 
@@ -7290,7 +7290,7 @@ msgstr ""
 
 #: rero_ils/modules/documents/jsonschemas/documents/document_document_relation-v0.0.1.json:153
 #: rero_ils/modules/documents/jsonschemas/documents/document_document_relation-v0.0.1.json:157
-#: rero_ils/modules/documents/templates/rero_ils/detailed_view_documents.html:142
+#: rero_ils/modules/documents/templates/rero_ils/detailed_view_documents.html:139
 msgid "Succeeded by"
 msgstr ""
 
@@ -7321,7 +7321,7 @@ msgstr ""
 
 #: rero_ils/modules/documents/jsonschemas/documents/document_document_relation-v0.0.1.json:228
 #: rero_ils/modules/documents/jsonschemas/documents/document_document_relation-v0.0.1.json:232
-#: rero_ils/modules/documents/templates/rero_ils/detailed_view_documents.html:152
+#: rero_ils/modules/documents/templates/rero_ils/detailed_view_documents.html:149
 #, fuzzy
 msgid "Reproduction of"
 msgstr "Productiemethode"
@@ -7347,7 +7347,7 @@ msgstr ""
 "Een speeltijd, uitvoeringstijd, looptijd, etc., van de inhoud van een uiting."
 
 #: rero_ils/modules/documents/jsonschemas/documents/document_duration-v0.0.1.json:8
-#: rero_ils/modules/documents/templates/rero_ils/detailed_view_documents.html:86
+#: rero_ils/modules/documents/templates/rero_ils/detailed_view_documents.html:83
 msgid "Duration"
 msgstr "Duur"
 
@@ -7670,7 +7670,7 @@ msgid ""
 msgstr ""
 
 #: rero_ils/modules/documents/jsonschemas/documents/document_frequency-v0.0.1.json:8
-#: rero_ils/modules/documents/templates/rero_ils/detailed_view_documents.html:98
+#: rero_ils/modules/documents/templates/rero_ils/detailed_view_documents.html:95
 #: rero_ils/modules/holdings/jsonschemas/holdings/holding-v0.0.1.json:246
 #: rero_ils/modules/stats_cfg/jsonschemas/stats_cfg/stat_cfg-v0.0.1.json:62
 msgid "Frequency"
@@ -9323,20 +9323,20 @@ msgstr "Terug"
 msgid "See in pro interface"
 msgstr "Professionele interface"
 
-#: rero_ils/modules/documents/templates/rero_ils/detailed_view_documents.html:191
+#: rero_ils/modules/documents/templates/rero_ils/detailed_view_documents.html:188
 msgid "Show more"
 msgstr ""
 
-#: rero_ils/modules/documents/templates/rero_ils/detailed_view_documents.html:258
+#: rero_ils/modules/documents/templates/rero_ils/detailed_view_documents.html:255
 #, fuzzy
 msgid "article/volume"
 msgstr "artikel"
 
-#: rero_ils/modules/documents/templates/rero_ils/detailed_view_documents.html:260
+#: rero_ils/modules/documents/templates/rero_ils/detailed_view_documents.html:257
 msgid "articles/volumes"
 msgstr "artikels/volumes"
 
-#: rero_ils/modules/documents/templates/rero_ils/detailed_view_documents.html:293
+#: rero_ils/modules/documents/templates/rero_ils/detailed_view_documents.html:290
 msgid "No additional information yet."
 msgstr ""
 
@@ -13373,6 +13373,12 @@ msgstr "is verwijderd."
 #: rero_ils/theme/templates/rero_ils/macros/macro.html:169
 msgid "Show password"
 msgstr ""
+
+#: rero_ils/theme/templates/rero_ils/macros/macro.html:204
+#, fuzzy
+#| msgid "overdue"
+msgid "Cover"
+msgstr "achterstallig"
 
 #: rero_ils/theme/templates/rero_ils/oauth/authorize.html:5
 #: rero_ils/theme/templates/rero_ils/oauth/authorize.html:45
