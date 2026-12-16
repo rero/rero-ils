@@ -166,7 +166,8 @@ def users_validate(jsonfile, verbose, debug):
                 username = data.get("username")
                 if username in librarien_roles_users:
                     raise ValidationError("Multiple librarian roles")
-                librarien_roles_users[username] = 1
+                if username:
+                    librarien_roles_users[username] = 1
 
             birth_date = data.get("birth_date")
             if birth_date[0] == "0":

@@ -140,14 +140,24 @@ def test_cli_users_validate(app, tmp_path):
         "username": "jsmith",
         "libraries": [{"$ref": "https://bib.rero.ch/api/libraries/1"}],
     }
+    without_username = {key: value for key, value in librarian_with_library.items() if key != "username"}
+    users = [
+        librarian,
+        librarian_with_library,
+        {**librarian_with_library, "pid": "3"},
+        {**without_username, "pid": "4"},
+        {**without_username, "pid": "5"},
+    ]
     users_file = tmp_path / "users.json"
-    users_file.write_text(json.dumps([librarian, librarian_with_library]))
+    users_file.write_text(json.dumps(users))
 
     res = CliRunner().invoke(users_validate, [str(users_file), "-d"])
     assert res.exit_code == 0
     assert res.output.strip().split("\n")[1:] == [
         "Error validate in record: 0 pid: 1 username: jdoe",
         "Missing libraries",
+        "Error validate in record: 2 pid: 3 username: jsmith",
+        "Multiple librarian roles",
     ]
 
 
