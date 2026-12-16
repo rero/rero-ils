@@ -51,7 +51,6 @@ class Entity(IlsRecord, ABC):
         """
         raise NotImplementedError()
 
-    @abstractmethod
     def get_links_to_me(self, get_pids=False):
         """Get links to other resources.
 

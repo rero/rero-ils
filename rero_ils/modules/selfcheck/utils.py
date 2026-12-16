@@ -4,7 +4,7 @@
 
 """Selfcheck Utilities."""
 
-import importlib
+import importlib.util
 from datetime import UTC, datetime
 
 from flask import current_app

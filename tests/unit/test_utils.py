@@ -11,6 +11,7 @@ import pytest
 from rero_ils.modules.patron_types.api import PatronType
 from rero_ils.modules.patrons.api import Patron
 from rero_ils.modules.utils import (
+    JsonWriter,
     PasswordValidatorException,
     add_years,
     extracted_data_from_ref,
@@ -43,6 +44,15 @@ def test_read_json_record(request):
             count += 1
             assert record.get("pid") == str(count)
         assert count == 2
+
+
+def test_json_writer_without_indent(tmp_path):
+    """Test the JSON writer compact output."""
+    file_path = tmp_path / "records.json"
+    with JsonWriter(file_path, indent=None) as writer:
+        writer.write({"pid": "1", "title": "a"})
+        writer.write({"pid": "2"})
+    assert file_path.read_text() == '[{"pid":"1","title":"a"},{"pid":"2"}\n]'
 
 
 def test_add_years():

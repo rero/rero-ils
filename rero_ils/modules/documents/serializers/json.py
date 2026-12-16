@@ -6,7 +6,7 @@
 
 from datetime import datetime
 
-from flask import current_app, json, request, stream_with_context
+from flask import current_app, json, request
 from werkzeug.local import LocalProxy
 
 from rero_ils.modules.documents.utils import process_i18n_literal_fields
@@ -249,4 +249,4 @@ class DocumentExportJSONSerializer(JSONSerializer):
         :param item_links_factory: Factory function for record links.
         """
         records = [hit["_source"] for hit in search_result["hits"]["hits"]]
-        return stream_with_context(json.dumps(records, **self._format_args()))
+        return json.dumps(records, **self._format_args())
