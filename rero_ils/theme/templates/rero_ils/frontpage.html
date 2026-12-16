@@ -37,6 +37,7 @@
           viewcode="{{ viewcode or config.RERO_ILS_SEARCH_GLOBAL_VIEW_CODE }}"
           inputstyleclass="ui:md:text-xl ui:w-full"
           styleclass="ui:w-full"
+          language="{{ current_i18n.locale.language[:2] }}"
         />
       </div>
     </div>
