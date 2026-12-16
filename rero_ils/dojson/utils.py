@@ -1041,7 +1041,7 @@ class ReroIlsMarc21Overdo(ReroIlsOverdo):
     date1_from_008 = None
     date2_from_008 = None
     original_date_from_008 = None
-    date = {"start_date"}
+    date = {"start_date": None}
     date_type_from_008 = ""
     serial_type = ""  # 008 pos 21
     langs_from_041_a = []

@@ -6,11 +6,6 @@
 from invenio_jsonschemas.proxies import current_jsonschemas
 from jsonresolver.contrib.jsonref import _JsonLoader
 
-try:
-    from functools import lru_cache
-except ImportError:
-    from functools32 import lru_cache
-
 
 class JsonLoader(_JsonLoader):
     """JsonLoader.
@@ -25,7 +20,6 @@ class JsonLoader(_JsonLoader):
         loaded JSON documents is not used
     """
 
-    @lru_cache(maxsize=1000)
     def get_remote_json(self, uri, **kwargs):
         """Get remote json.
 
