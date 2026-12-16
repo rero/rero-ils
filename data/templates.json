@@ -2033,7 +2033,7 @@
       "circulation_category": {},
       "location": {},
       "patterns": {
-        "template": " N.s., A. {{second_enumeration.article}} no {{first_enumeration.numero}} {{second_enumeration.mois}} {{first_enumeration.annee}}",
+        "template": " N.s., A. {{second_enumeration.article}} no {{first_enumeration.numero}} {{second_enumeration.mois}} {{first_chronology.annee}}",
         "frequency": "rdafr:1010",
         "next_expected_date": "2020-01-01",
         "values": [
@@ -3633,7 +3633,7 @@
       "circulation_category": {},
       "location": {},
       "patterns": {
-        "template": "{{first_enumeration.annee}} Rapport {{first_enumeration.numero}}",
+        "template": "{{first_enumeration.annee}} Rapport {{second_enumeration.numero}}",
         "frequency": "rdafr:1015",
         "next_expected_date": "2020-01-01",
         "values": [
@@ -4084,7 +4084,7 @@
       "circulation_category": {},
       "location": {},
       "patterns": {
-        "template": " N.s., A. {{second_enumeration.article}} no {{first_enumeration.numero}} {{second_enumeration.mois}} {{first_enumeration.annee}}",
+        "template": " N.s., A. {{second_enumeration.article}} no {{first_enumeration.numero}} {{second_enumeration.mois}} {{first_chronology.annee}}",
         "frequency": "rdafr:1010",
         "next_expected_date": "2020-01-01",
         "values": [
@@ -5684,7 +5684,7 @@
       "circulation_category": {},
       "location": {},
       "patterns": {
-        "template": "{{first_enumeration.annee}} Rapport {{first_enumeration.numero}}",
+        "template": "{{first_enumeration.annee}} Rapport {{second_enumeration.numero}}",
         "frequency": "rdafr:1015",
         "next_expected_date": "2020-01-01",
         "values": [
@@ -6135,7 +6135,7 @@
       "circulation_category": {},
       "location": {},
       "patterns": {
-        "template": " N.s., A. {{second_enumeration.article}} no {{first_enumeration.numero}} {{second_enumeration.mois}} {{first_enumeration.annee}}",
+        "template": " N.s., A. {{second_enumeration.article}} no {{first_enumeration.numero}} {{second_enumeration.mois}} {{first_chronology.annee}}",
         "frequency": "rdafr:1010",
         "next_expected_date": "2020-01-01",
         "values": [
@@ -7735,7 +7735,7 @@
       "circulation_category": {},
       "location": {},
       "patterns": {
-        "template": "{{first_enumeration.annee}} Rapport {{first_enumeration.numero}}",
+        "template": "{{first_enumeration.annee}} Rapport {{second_enumeration.numero}}",
         "frequency": "rdafr:1015",
         "next_expected_date": "2020-01-01",
         "values": [

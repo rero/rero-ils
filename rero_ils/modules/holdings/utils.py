@@ -7,6 +7,7 @@
 from datetime import UTC, datetime, timedelta
 
 from flask import current_app
+from jinja2 import TemplateError
 
 from rero_ils.modules.errors import RegularReceiveNotAllowed
 from rero_ils.modules.holdings.api import Holding, HoldingsSearch
@@ -49,7 +50,7 @@ def create_next_late_expected_issues(dbcommit=False, reindex=False):
         try:
             holding.create_regular_issue(status=ItemIssueStatus.LATE, dbcommit=dbcommit, reindex=reindex)
             counter += 1
-        except RegularReceiveNotAllowed as err:
+        except (RegularReceiveNotAllowed, TemplateError, IndexError, TypeError) as err:
             pid = holding.pid
             msg = f"Cannot receive next expected issue for Holding#{pid}"
             current_app.logger.error(f"{msg}::{err!s}")

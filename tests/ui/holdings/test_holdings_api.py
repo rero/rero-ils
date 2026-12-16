@@ -101,6 +101,25 @@ def test_holding_extended_validation(
     assert "Cannot have multiple notes of the same type" in str(err)
     del record["notes"]
 
+    template = record["patterns"]["template"]
+    for invalid_template in [
+        "{{enumeration.level_1}}",
+        "{{first_enumeration.unknown_level}}",
+        "{{first_enumeration.level_1}} {{",
+    ]:
+        record["patterns"]["template"] = invalid_template
+        with pytest.raises(ValidationError) as err:
+            record.validate()
+        assert "Invalid prediction template" in str(err)
+    record["patterns"]["template"] = template
+
+    level = record["patterns"]["values"][1]["levels"][1]
+    level["next_value"] = len(level["mapping_values"]) + 1
+    with pytest.raises(ValidationError) as err:
+        record.validate()
+    assert "Invalid prediction template" in str(err)
+    del level["next_value"]
+
     with (
         mock.patch.object(Document, "get_record_by_pid", mock.MagicMock(return_value=None)),
         pytest.raises(ValidationError) as err,

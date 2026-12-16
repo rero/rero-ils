@@ -38,6 +38,11 @@ def test_patterns_functions(holding_lib_martigny_w_patterns, holding_lib_martign
     holding["patterns"]["template"] = template
     with pytest.raises(jinja2.exceptions.UndefinedError):
         assert holding.next_issue_display_text
+
+    template = "no {{first_chronology.unknown_level}}"
+    holding["patterns"]["template"] = template
+    with pytest.raises(jinja2.exceptions.UndefinedError):
+        assert holding.next_issue_display_text
     holding["patterns"]["template"] = old_template
 
 
