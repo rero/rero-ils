@@ -8,6 +8,7 @@ from unittest import mock
 
 from flask import url_for
 
+from rero_ils.modules.documents.serializers.ris import RISFormatter
 from tests.utils import VerifyRecordPermissionPatch, get_json
 
 
@@ -29,6 +30,8 @@ def test_json_export_serializers(client, export_json_header, document, export_do
     list_url = url_for("invenio_records_rest.doc_list", q=f"pid:{export_document.pid}")
     response = client.get(list_url, headers=export_json_header)
     assert response.status_code == 200
+    # the search result is sent whole, not streamed
+    assert response.content_length == len(response.data)
     data = get_json(response)
     for key in ["created", "updated", "id", "links", "metadata"]:
         assert key not in data
@@ -75,3 +78,14 @@ def test_ris_serializer(client, ris_header, document, export_document):
     for tag in ris_tag:
         if tag not in ris_list_tags:
             assert ris_data.count(tag) == 1
+
+
+def test_ris_formatter_part_of_title(app):
+    """Test RIS formatter uses the host title stored in the indexed document."""
+    record = {
+        "pid": "1",
+        "title": [{"type": "bf:Title", "_text": "Article title"}],
+        "partOf": [{"document": {"pid": "unknown", "title": "Host title"}}],
+    }
+    with app.test_request_context():
+        assert "T2  - Host title\n" in RISFormatter(record=record).format()

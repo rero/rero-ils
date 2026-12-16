@@ -102,8 +102,11 @@ class BaseDocumentFormatterMixin(ABC):
 
         def _extract_part_of_title_callback(part_of):
             """Extract title for the partOf document."""
-            pid = part_of.get("document", {}).get("pid")
-            if search_doc := DocumentsSearch().get_record_by_pid(pid):
+            document = part_of.get("document", {})
+            # search hits already carry the host title stored at indexing
+            if title := document.get("title"):
+                return title
+            if search_doc := DocumentsSearch().get_record_by_pid(document.get("pid")):
                 title = search_doc.to_dict().get("title", [])
                 return next(filter(lambda x: x.get("type") == "bf:Title", title), {}).get("_text")
             return None
