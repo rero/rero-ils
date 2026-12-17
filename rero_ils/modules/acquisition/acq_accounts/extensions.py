@@ -13,11 +13,12 @@ class ParentAccountDistributionCheck(RecordExtension):
     """Extension to check if the parent account has enough money."""
 
     def _check_balance(self, record):
-        """Check if parent balance has enough money."""
+        """Round the allocated amount to the cent, then check if parent balance has enough money."""
+        record["allocated_amount"] = round(record["allocated_amount"], 2)
         original_record = record.__class__.get_record_by_pid(record.pid)
         amount_to_check = record.get("allocated_amount")
         if original_record:
-            amount_to_check -= original_record.get("allocated_amount")
+            amount_to_check = round(amount_to_check - original_record.get("allocated_amount"), 2)
         parent = record.parent
 
         # If we grow the allocated amount:
