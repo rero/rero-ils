@@ -17,9 +17,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: rero-ils 0.9.1\n"
-"Report-Msgid-Bugs-To: software@rero.ch\n"
+"Report-Msgid-Bugs-To: pascal.repond@rero.ch\n"
 "POT-Creation-Date: 2026-12-16 13:00+0000\n"
-"PO-Revision-Date: 2026-12-11 14:51+0000\n"
+"PO-Revision-Date: 2026-12-18 13:51+0000\n"
 "Last-Translator: Pascal Repond "
 "<pascalrepond@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Italian <https://hosted.weblate.org/projects/rero_plus/rero-"
@@ -30,7 +30,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Generated-By: Babel 2.18.0\n"
-"X-Generator: Weblate 2026.12.2.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: rero_ils/accounts_views.py:48
 msgid "The 2 passwords are not identical."
@@ -13325,10 +13325,8 @@ msgid "Show password"
 msgstr "Mostra la password"
 
 #: rero_ils/theme/templates/rero_ils/macros/macro.html:204
-#, fuzzy
-#| msgid "overdue"
 msgid "Cover"
-msgstr "in ritardo"
+msgstr "Copertina"
 
 #: rero_ils/theme/templates/rero_ils/oauth/authorize.html:5
 #: rero_ils/theme/templates/rero_ils/oauth/authorize.html:45
