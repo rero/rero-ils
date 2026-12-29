@@ -31,6 +31,9 @@ function pretests () {
   # pytest-invenio 4.0.3 pins pytest<9.0.0
   # pytest 8.4.2   PYSEC-2026-1845 (CVE-2025-71176) 9.0.3
   add_exceptions "PYSEC-2026-1845"
+  # pillow 13.0.0  CVE-2026-137940 (GHSA-rr9w-vmjp-9cg9), no fixed version:
+  # crash in the ImageMath divisions, which no dependency uses.
+  add_exceptions "CVE-2026-137940"
   pip-audit ${pip_audit_exceptions}
 
   info_msg "Check json:"
