@@ -14,7 +14,7 @@ from flask_babel import gettext as _
 from invenio_db import db
 from invenio_records_rest.utils import obj_or_import_string
 from invenio_search.engine import dsl
-from jinja2 import Environment
+from jinja2 import Environment, StrictUndefined, TemplateError
 
 from rero_ils.filter import format_date_filter
 from rero_ils.modules.api import (
@@ -57,7 +57,7 @@ holding_id_minter = partial(id_minter, provider=HoldingProvider)
 holding_id_fetcher = partial(id_fetcher, provider=HoldingProvider)
 
 # load jinja Environment
-JINJA_ENV = Environment()
+JINJA_ENV = Environment(undefined=StrictUndefined)
 JINJA_ENV.filters["format_date_filter"] = format_date_filter
 
 
@@ -143,6 +143,7 @@ class Holding(IlsRecord):
               is not given for a regular frequency.
             - if not a serial holdings contain one of optional serials fields.
             - if notes array has multiple notes with same type
+            - if the patterns template cannot be rendered.
         """
         document_pid = extracted_data_from_ref(self.get("document").get("$ref"))
         document = Document.get_record_by_pid(document_pid)
@@ -173,6 +174,11 @@ class Holding(IlsRecord):
         note_types = [note.get("type") for note in self.get("notes", [])]
         if len(note_types) != len(set(note_types)):
             return _("Cannot have multiple notes of the same type.")
+        if self.patterns:
+            try:
+                self._get_next_issue_display_text(self.patterns)
+            except (TemplateError, IndexError, TypeError) as error:
+                return _("Invalid prediction template: %(error)s", error=error)
         return True
 
     def delete(self, force=False, dbcommit=False, delindex=False):
