@@ -17,7 +17,8 @@ Usage: uv run ${PROGRAM} [options]
 
 Start the development server over HTTPS, along with the celery worker and its
 beat scheduler. The TLS pair is read from .certs/, produced by
-'uv run ./scripts/gen-certs'.
+'uv run ./scripts/gen-certs'. The port is FLASK_RUN_PORT, from the environment or
+.env (default: 5050).
 
 Options:
   -n, --no-worker        start the server alone, without celery
@@ -65,6 +66,12 @@ fi
 if [[ -z "${FLASK_ENV}" ]]; then
   export FLASK_ENV="development"
 fi
+
+# The port comes from the environment, then from .env, then from the default.
+if [[ -z "${FLASK_RUN_PORT}" ]]; then
+  FLASK_RUN_PORT=$(dotenv --file "${SCRIPT_PATH}/../.env" get FLASK_RUN_PORT 2>/dev/null || true)
+fi
+export FLASK_RUN_PORT="${FLASK_RUN_PORT:-5050}"
 
 # The certificates are checked, and the trap set, before anything is started:
 # both used to come after the celery worker, so a missing pair left it orphaned.
@@ -132,6 +139,6 @@ if $worker; then
 fi
 
 # Start Server
-invenio run --cert "${CERT}" --key "${KEY}" & PID_SERVER=$!
+invenio run --cert "${CERT}" --key "${KEY}" --port "${FLASK_RUN_PORT}" & PID_SERVER=$!
 
 wait $PID_CELERY $PID_BEAT $PID_SERVER

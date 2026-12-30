@@ -104,6 +104,9 @@ Start the webserver and the celery worker:
 uv run poe server
 ```
 
+The server listens on <https://localhost:5050>. Set `FLASK_RUN_PORT` in `.env`
+to use another port.
+
 Start a Python shell:
 
 ```console

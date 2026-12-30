@@ -38,7 +38,7 @@ uv run playwright install chromium firefox webkit
 | `uv run poe e2e_firefox` | Firefox | cross-browser tests only |
 | `uv run poe e2e_webkit` | WebKit | cross-browser tests only |
 
-The `uv run poe e2e*` tasks already include `--base-url https://localhost:5000`.
+The `uv run poe e2e*` tasks already include `--base-url https://localhost:5050`.
 To run against a different server, call `pytest` directly:
 
 ```bash
