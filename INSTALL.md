@@ -59,6 +59,15 @@ To regenerate the pair on its own:
 uv run ./scripts/gen-certs --force
 ```
 
+Copy `.env.example` to `.env`: it gives the project host ports of its own, so
+that several projects run side by side, and the application reads its endpoints
+from the same file. Do it before starting the services, which take the standard
+ports without it:
+
+```console
+cp .env.example .env
+```
+
 Start all dependent services using docker-compose (this will start PostgreSQL,
 OpenSearch 3, RabbitMQ and Redis):
 
@@ -72,10 +81,6 @@ Redis Insight and Mailpit:
 ```console
 docker compose -f docker-compose.yml -f docker-compose-extra.yml up -d
 ```
-
-Copy `.env.example` to `.env` before starting them: it gives the project host
-ports of its own, so that several projects run side by side, and the
-application reads its endpoints from the same file.
 
 The tests ignore `.env` and expect the services on the standard ports. They
 delete the tables and the indices, so give them a stack of their own, next to the
