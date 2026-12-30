@@ -455,6 +455,8 @@ e2e_chromium = {cmd = "pytest tests/e2e -m e2e --base-url https://localhost:5050
 e2e_firefox = {cmd = "pytest tests/e2e -m \"e2e and not chromium_only\" --base-url https://localhost:5050 --browser firefox -o \"addopts=--color=yes\"", help = "Runs Playwright E2E tests on Firefox, skipping Chromium-only tests (requires a running RERO ILS instance)"}
 e2e_webkit = {cmd = "pytest tests/e2e -m \"e2e and not chromium_only\" --base-url https://localhost:5050 --browser webkit -o \"addopts=--color=yes\"", help = "Runs Playwright E2E tests on WebKit, skipping Chromium-only tests (requires a running RERO ILS instance)"}
 run_tests = {cmd = "./scripts/test", help = "Runs all tests"}
+test_services_down = {cmd = "docker compose --env-file .env.test down --volumes", help = "Removes the services of the tests and their data"}
+test_services_up = {cmd = "docker compose --env-file .env.test up -d", help = "Starts the services of the tests, on the standard ports"}
 tests = {cmd = "pytest", help = "pytest"}
 tests_debug = {cmd = "pytest -s -vv --no-cov", help = "pytest -s -vv --no-cov"}
 # Translations
