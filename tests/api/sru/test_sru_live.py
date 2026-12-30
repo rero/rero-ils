@@ -11,8 +11,8 @@ import pytest
 import requests
 import xmltodict
 
-BASE_URL = "https://127.0.0.1:5000/api/sru/documents"
-DOC_API_URL = "https://127.0.0.1:5000/api/documents"
+BASE_URL = "https://127.0.0.1:5050/api/sru/documents"
+DOC_API_URL = "https://127.0.0.1:5050/api/documents"
 
 # PID of the fixture document "Les voyages de Gulliver" (organisation 3)
 FIXTURE_PID = "100"
