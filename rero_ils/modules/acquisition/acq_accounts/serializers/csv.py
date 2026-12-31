@@ -38,7 +38,9 @@ class AcqAccountCSVSerializer(CSVSerializer):
                     "account_name": account.get("name"),
                     "account_number": account.get("number"),
                     "account_allocated_amount": account.get("allocated_amount"),
-                    "account_available_amount": account.get("allocated_amount", 0) - account.get("distribution", 0),
+                    "account_available_amount": round(
+                        account.get("allocated_amount", 0) - account.get("distribution", 0), 2
+                    ),
                     "account_current_encumbrance": account.get("encumbrance_amount", {}).get("self"),
                     "account_current_expenditure": account.get("expenditure_amount", {}).get("self"),
                     "account_available_balance": account.get("remaining_balance").get("self"),

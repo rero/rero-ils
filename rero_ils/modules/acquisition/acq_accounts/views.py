@@ -52,6 +52,7 @@ def transfer_funds():
     amount = float(request.args["amount"])
     if amount < 0:
         raise ValueError("'amount' should be a positive number.")
+    amount = round(amount, 2)
 
     # Execute the transfer between source and target account.
     source_acq.transfer_fund(target_acq, amount)

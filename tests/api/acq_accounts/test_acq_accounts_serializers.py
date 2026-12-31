@@ -7,6 +7,8 @@
 from flask import url_for
 from invenio_accounts.testutils import login_user_via_session
 
+from rero_ils.modules.utils import get_ref_for_pid
+from tests.api.acquisition.acq_utils import _del_resource, _make_resource
 from tests.utils import get_csv, parse_csv, parse_xlsx
 
 
@@ -47,3 +49,25 @@ def test_csv_serializer(
     assert xlsx_response.mimetype == "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
     assert xlsx_response.headers["Content-Disposition"].endswith('.xlsx"')
     assert parse_xlsx(xlsx_response.get_data()) == list(parse_csv(data))
+
+
+def test_csv_available_amount(client, csv_header, librarian_martigny, lib_martigny, budget_2020_martigny):
+    """The available amount of the CSV export is rounded to the cent (100 - 84.13 == 15.870000000000005)."""
+    login_user_via_session(client, librarian_martigny.user)
+    basic_data = {
+        "budget": {"$ref": get_ref_for_pid("budg", budget_2020_martigny.pid)},
+        "library": {"$ref": get_ref_for_pid("lib", lib_martigny.pid)},
+    }
+    parent = _make_resource(client, "acac", {**basic_data, "name": "P", "allocated_amount": 100})
+    child = _make_resource(
+        client,
+        "acac",
+        {**basic_data, "name": "A", "allocated_amount": 84.13, "parent": {"$ref": get_ref_for_pid("acac", parent.pid)}},
+    )
+
+    response = client.get(url_for("api_exports.acq_account_export", q=f"pid:{parent.pid}"), headers=csv_header)
+    header, row = parse_csv(get_csv(response))
+    assert dict(zip(header, row))["account_available_amount"] == "15.87"
+
+    _del_resource(client, "acac", child.pid)
+    _del_resource(client, "acac", parent.pid)

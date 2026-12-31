@@ -30,7 +30,7 @@ class AcqOrderLineValidationExtension(RecordExtension):
         #     if the new destination account balance accept this order line.
         amount_to_check = record.get("total_amount", 0)
         if original_record and original_record.account == record.account:
-            amount_to_check -= original_record.get("total_amount", 0)
+            amount_to_check = round(amount_to_check - original_record.get("total_amount", 0), 2)
 
         # If we decease the total amount of this order line, no need to check.
         # There will just be more available money on the related account. Enjoy
@@ -41,8 +41,8 @@ class AcqOrderLineValidationExtension(RecordExtension):
         # ValidationError.
         if amount_to_check > 0:
             account = record.account
-            available_money = account.remaining_balance[0] + account.get_exceedance(
-                AcqAccountExceedanceType.ENCUMBRANCE
+            available_money = round(
+                account.remaining_balance[0] + account.get_exceedance(AcqAccountExceedanceType.ENCUMBRANCE), 2
             )
             if available_money < amount_to_check:
                 msg = _("Parent account available amount too low")

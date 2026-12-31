@@ -76,6 +76,36 @@ def test_create_accounts(client, rero_json_header, org_martigny, lib_martigny, b
     _del_resource(client, "acac", root_account.pid)
 
 
+def test_account_allocation_cents(client, lib_martigny, budget_2020_martigny):
+    """Sub-cent changes of the allocated amount cannot pile up to bypass the balance checks."""
+    basic_data = {
+        "budget": {"$ref": get_ref_for_pid("budg", budget_2020_martigny.pid)},
+        "library": {"$ref": get_ref_for_pid("lib", lib_martigny.pid)},
+    }
+    parent = _make_resource(client, "acac", {**basic_data, "name": "P", "allocated_amount": 100})
+    child = _make_resource(
+        client,
+        "acac",
+        {**basic_data, "name": "A", "allocated_amount": 100, "parent": {"$ref": get_ref_for_pid("acac", parent.pid)}},
+    )
+
+    # The parent is fully distributed: each change is checked once it reaches a cent
+    for account, (first, second), error in [
+        (parent, (99.996, 99.992), "Remaining balance too low"),
+        (child, (100.004, 100.008), "Parent account available amount too low"),
+    ]:
+        account["allocated_amount"] = first
+        account = account.update(account, dbcommit=True, reindex=True)
+        assert account["allocated_amount"] == 100
+        account["allocated_amount"] = second
+        with pytest.raises(ValidationError) as excinfo:
+            account.update(account, dbcommit=True, reindex=True)
+        assert error in str(excinfo.value)
+
+    _del_resource(client, "acac", child.pid)
+    _del_resource(client, "acac", parent.pid)
+
+
 # DEV NOTES : This mock will prevent any translations problems to occurs
 #             When a translation is done, then the input string will be return
 #             without any changes.
@@ -202,6 +232,12 @@ def test_transfer_funds_api(
             "source": account_a.pid,
             "target": account_b.pid,
             "amount": -1.52,
+            "error": "'amount' should be a positive number",
+        },
+        {
+            "source": account_a.pid,
+            "target": account_b.pid,
+            "amount": -0.004,
             "error": "'amount' should be a positive number",
         },
         {
@@ -398,6 +434,44 @@ def test_transfer_funds_api(
     _del_resource(client, "acac", account_b1.pid)
     _del_resource(client, "acac", account_b.pid)
     _del_resource(client, "acac", account_a.pid)
+
+
+def test_transfer_funds_rounding(client, lib_martigny, budget_2020_martigny, librarian_martigny):
+    """Transfer amounts with cents between sibling accounts.
+
+    The parent has no balance of its own: once the source is debited, its balance is exactly
+    the debited amount, and the credit of the target must be equal to it.
+    """
+    login_user_via_session(client, librarian_martigny.user)
+    basic_data = {
+        "budget": {"$ref": get_ref_for_pid("budg", budget_2020_martigny.pid)},
+        "library": {"$ref": get_ref_for_pid("lib", lib_martigny.pid)},
+    }
+    parent = _make_resource(client, "acac", {**basic_data, "name": "P", "allocated_amount": 48385.16})
+    parent_ref = {"$ref": get_ref_for_pid("acac", parent.pid)}
+    account_a = _make_resource(
+        client, "acac", {**basic_data, "name": "A", "allocated_amount": 16540.73, "parent": parent_ref}
+    )
+    account_b = _make_resource(
+        client, "acac", {**basic_data, "name": "B", "allocated_amount": 31844.43, "parent": parent_ref}
+    )
+
+    def _transfer_and_check(source, target, amount, expected):
+        """Transfer funds, then check the allocated amount and the balance of A, B and P."""
+        res = client.get(url_for("api_acq_account.transfer_funds", source=source.pid, target=target.pid, amount=amount))
+        assert res.status_code == 200
+        for account, values in zip([account_a, account_b, parent], expected):
+            account = AcqAccount.get_record_by_pid(account.pid)
+            assert (account["allocated_amount"], account.remaining_balance[0]) == values
+
+    # Whole balance of A: the increase of B, 31844.43 + 16540.73 - 31844.43, is 16540.730000000003
+    _transfer_and_check(account_a, account_b, 16540.73, [(0, 0), (48385.16, 48385.16), (48385.16, 0)])
+    # Amount typed with three decimals: B would be debited 10.00 and A credited 10.01
+    _transfer_and_check(account_b, account_a, 10.005, [(10.01, 10.01), (48375.15, 48375.15), (48385.16, 0)])
+
+    _del_resource(client, "acac", account_b.pid)
+    _del_resource(client, "acac", account_a.pid)
+    _del_resource(client, "acac", parent.pid)
 
 
 def test_acquisition_order(
@@ -655,3 +729,51 @@ def test_acquisition_order_line_account_changes(
     _del_resource(client, "acor", order.pid)
     _del_resource(client, "acac", account_b.pid)
     _del_resource(client, "acac", account_a.pid)
+
+
+def test_order_line_whole_available_money(
+    client, lib_martigny, budget_2020_martigny, vendor_martigny, librarian_martigny, document
+):
+    """Raise an order line to use exactly the available money of its account.
+
+    The account has 100 allocated and a 5% encumbrance exceedance. Raising the line from 84.13 to
+    105 needs 20.87, but without rounding the increase is 20.870000000000005 and the available
+    money 15.87 + 5 is 20.869999999999997.
+    """
+    login_user_via_session(client, librarian_martigny.user)
+    library_ref = {"$ref": get_ref_for_pid("lib", lib_martigny.pid)}
+    account = _make_resource(
+        client,
+        "acac",
+        {
+            "name": "A",
+            "allocated_amount": 100,
+            "encumbrance_exceedance": 5,
+            "budget": {"$ref": get_ref_for_pid("budg", budget_2020_martigny.pid)},
+            "library": library_ref,
+        },
+    )
+    order = _make_resource(
+        client, "acor", {"vendor": {"$ref": get_ref_for_pid("vndr", vendor_martigny.pid)}, "library": library_ref}
+    )
+    order_line = _make_resource(
+        client,
+        "acol",
+        {
+            "acq_account": {"$ref": get_ref_for_pid("acac", account.pid)},
+            "acq_order": {"$ref": get_ref_for_pid("acor", order.pid)},
+            "document": {"$ref": get_ref_for_pid("doc", document.pid)},
+            "quantity": 1,
+            "amount": 84.13,
+        },
+    )
+    assert account.remaining_balance[0] == 15.87
+
+    order_line["amount"] = 105
+    order_line = order_line.update(order_line, dbcommit=True, reindex=True)
+    assert order_line["total_amount"] == 105
+    assert account.remaining_balance[0] == -5
+
+    _del_resource(client, "acol", order_line.pid)
+    _del_resource(client, "acor", order.pid)
+    _del_resource(client, "acac", account.pid)
