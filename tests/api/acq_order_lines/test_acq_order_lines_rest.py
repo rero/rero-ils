@@ -6,6 +6,7 @@
 import json
 from unittest import mock
 
+import pytest
 from flask import url_for
 from invenio_accounts.testutils import login_user_via_session
 
@@ -107,6 +108,28 @@ def test_acq_order_lines_post_put_delete(
 
     res = client.get(item_url)
     assert res.status_code == 410
+
+
+@pytest.mark.parametrize("field", ["amount", "quantity"])
+@mock.patch(
+    "invenio_records_rest.views.verify_record_permission",
+    mock.MagicMock(return_value=VerifyRecordPermissionPatch),
+)
+def test_acq_order_lines_post_without_required_number(
+    client,
+    acq_order_fiction_martigny,
+    acq_account_fiction_martigny,
+    document,
+    acq_order_line_fiction_martigny_data_tmp,
+    field,
+):
+    """Test that a missing amount or quantity is rejected as a validation error."""
+    data = acq_order_line_fiction_martigny_data_tmp
+    del data["pid"]
+    del data[field]
+    res, output = postdata(client, "invenio_records_rest.acol_list", data)
+    assert res.status_code == 400
+    assert f"'{field}' is a required property" in output["message"]
 
 
 def test_acq_order_lines_can_delete(client, acq_order_line_fiction_martigny):
