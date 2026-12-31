@@ -29,7 +29,7 @@ def enrich_patron_transaction_data(
     if not isinstance(record, PatronTransaction):
         record = PatronTransaction.get_record_by_pid(record.get("pid"))
 
-    if barcode := record.patron.patron.get("barcode"):
+    if (patron := record.patron) and (barcode := patron.patron.get("barcode")):
         json["patron"]["barcode"] = barcode[0]
 
     if loan := record.loan:
