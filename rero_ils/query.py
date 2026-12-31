@@ -462,4 +462,9 @@ def search_factory(self, search, query_parser=None):
     for key, value in sortkwargs.items():
         urlkwargs.add(key, value)
     urlkwargs.add("q", query_string)
+    # keep the other request arguments (view, simple...) in the pagination links,
+    # except the names that url_for() takes as its own options
+    for key, values in request.args.lists():
+        if key not in urlkwargs and key != "endpoint" and not key.startswith("_"):
+            urlkwargs.setlist(key, values)
     return search, urlkwargs
