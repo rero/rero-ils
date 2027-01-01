@@ -18,7 +18,7 @@ jobs:
       - name: Setup node
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: '24'
+          node-version: '26'
 
       - name: Docker compose up
         run: docker compose up -d
@@ -55,7 +55,7 @@ jobs:
           uv run poe server &
           # Wait until the server is ready (max 60 s); fail if it never responds.
           for i in $(seq 1 30); do
-            curl -sk https://localhost:5000/api/ping | grep -q OK && exit 0
+            curl -sk https://localhost:5050/api/ping | grep -q OK && exit 0
             sleep 2
           done
           echo "ERROR: Flask server did not become healthy after 60 s" >&2

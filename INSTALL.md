@@ -59,6 +59,15 @@ To regenerate the pair on its own:
 uv run ./scripts/gen-certs --force
 ```
 
+Copy `.env.example` to `.env`: it gives the project host ports of its own, so
+that several projects run side by side, and the application reads its endpoints
+from the same file. Do it before starting the services, which take the standard
+ports without it:
+
+```console
+cp .env.example .env
+```
+
 Start all dependent services using docker-compose (this will start PostgreSQL,
 OpenSearch 3, RabbitMQ and Redis):
 
@@ -73,9 +82,19 @@ Redis Insight and Mailpit:
 docker compose -f docker-compose.yml -f docker-compose-extra.yml up -d
 ```
 
-The host ports default to the standard ones. To run several projects side
-by side, copy `.env.example` to `.env` and set other ports there: the
-application reads its endpoints from the same file. The tests ignore it.
+The tests ignore `.env` and expect the services on the standard ports. They
+delete the tables and the indices, so give them a stack of their own, next to the
+development one:
+
+```console
+uv run poe test_services_up
+uv run poe run_tests
+uv run poe test_services_down
+```
+
+Without `.env`, the development stack takes the standard ports and the tests
+erase its data. The test stacks of the projects share these ports: run one at a
+time.
 
 Make sure you have [enough virtual memory](https://opensearch.org/docs/latest/install-and-configure/install-opensearch/docker/#important-host-settings)
 for OpenSearch in Docker:
@@ -103,6 +122,9 @@ Start the webserver and the celery worker:
 ```console
 uv run poe server
 ```
+
+The server listens on <https://localhost:5050>. Set `FLASK_RUN_PORT` in `.env`
+to use another port.
 
 Start a Python shell:
 

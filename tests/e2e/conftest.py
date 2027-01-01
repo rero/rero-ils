@@ -4,7 +4,7 @@
 """Pytest configuration and shared fixtures for Playwright E2E tests.
 
 Run with:
-    uv run pytest tests/e2e -m e2e --base-url https://localhost:5000
+    uv run pytest tests/e2e -m e2e --base-url https://localhost:5050
 
 Requires a running RERO ILS instance loaded with ``uv run poe setup_e2e``.
 """

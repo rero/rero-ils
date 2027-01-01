@@ -3739,7 +3739,7 @@ CIRCULATION_SAME_LOCATION_VALIDATOR = same_location_validator
 """Validates the item, pickup and transaction locations of pending loans."""
 
 # This is needed for absolute URL (url_for)
-# SERVER_NAME = "localhost:5000"
+# SERVER_NAME = "localhost:5050"
 # CIRCULATION_REST_ENDPOINTS = {}
 """Default circulation policies when performing an action on a Loan."""
 
